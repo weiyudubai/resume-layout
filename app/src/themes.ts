@@ -53,12 +53,12 @@ export const MD_THEMES: Record<ThemeId, MdTheme> = {
     td: 'border border-rule-strong p-2',
     hr: 'border-rule-strong my-6',
   },
-  // 紧凑：参考 John Doe 那张——章节名放大加分隔横线、箭头 bullet，整页按一页纸密度排。
-  // 原图的亮蓝换成我们的深蓝/古金，保留照片。职位/项目标题不再逐段垫底纹，改靠模块标题与横线分隔，突出重点时可用 **加粗**。
+  // 紧凑：参考 John Doe 那张——职位条暖米底纹 + 箭头 bullet，整页按一页纸密度排。
+  // 原图的亮蓝换成我们的深蓝/古金，保留照片。模块标题放大并加下横线，让模块之间分隔更清楚（底纹继续逐段突出重点）。
   tech: {
     paper: 'p-[calc(36px*var(--pad,1))] font-sans text-ink [&_strong]:text-biz-navy',
     h2: 'mt-4 mb-2 pb-1.5 border-b border-rule-strong font-mono text-[calc(14px*var(--fs,1))] font-bold uppercase tracking-[0.14em] text-biz-navy',
-    h3: 'text-[calc(11.5px*var(--fs,1))] font-bold text-ink mt-2 mb-0.5',
+    h3: 'text-[calc(11.5px*var(--fs,1))] font-bold text-ink bg-[#f7f4ec] px-2 py-1 mt-2 mb-0.5',
     dateSpan: 'font-mono text-[calc(9.5px*var(--fs,1))] tracking-[0.04em] text-ink-2 text-right block -mt-0.5 mb-0.5',
     ul: 'list-none space-y-0 mb-1.5',
     li: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] relative pl-3.5 before:content-["➢"] before:absolute before:left-0 before:text-[calc(8px*var(--fs,1))] before:text-biz-navy',

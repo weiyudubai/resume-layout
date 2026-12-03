@@ -3,7 +3,7 @@
  * 页签顺序、「正式」模板紧凑度，以及另外三套模板的替换校验。
  * 起因：用户反馈抬头留白太多、要把常用的一套放第一个；随后要求另外三套按两张 YC 风格参考重做且保留照片，
  * 再后来要求去掉正式模板姓名上方的小金线、学术模板去掉中文序号和多余分界线，页签名统一成两字。
- * 最新要求：紧凑模板不再逐段垫底纹（段段高亮等于没重点），改为放大模块标题并在其下加横线分隔模块。
+ * 最新要求：紧凑模板保留逐段底纹，同时放大模块标题并在其下加横线，让模块之间分隔更清楚。
  * 页签名统一成两字：正式 / 简约 / 紧凑 / 学术（内部 id 不变，旧存档仍可恢复）。
  * 跑法：cd app && npm test
  */
@@ -65,7 +65,7 @@ check('简约（原极简）：姓名在左、联系方式竖排在右、保留�
   assert.ok(!themes.includes('p-[calc(48px*var(--pad,1))] font-serif text-ink'), '旧的极简正文边距还在')
 })
 
-check('紧凑（原互联网）：居中姓名 + 放大带下横线的模块标题 + 素净职位条 + 照片', () => {
+check('紧凑（原互联网）：居中姓名 + 放大带下横线的模块标题 + 暖米色职位条 + 照片', () => {
   assert.match(preview, /theme === 'tech'[\s\S]*?flex items-center justify-between gap-4[\s\S]*?text-center min-w-0/)
   assert.ok(preview.includes('w-[calc(88px*var(--photo,1))] h-[calc(88px*var(--photo,1))]'))
   const tech = themeBlock(themes, 'tech')
@@ -73,8 +73,7 @@ check('紧凑（原互联网）：居中姓名 + 放大带下横线的模块标�
   assert.ok(tech.includes('text-[calc(14px*var(--fs,1))]'), '模块标题字号应放大到 14px')
   assert.ok(!tech.includes('before:content-[""] before:w-4 before:h-px before:bg-gold-ink'), '旧的古金短线章节名还在')
   assert.ok(!tech.includes('border-biz-navy/40 px-2 py-1'), '旧的章节名方框还在')
-  assert.ok(tech.includes('h3: \'text-[calc(11.5px*var(--fs,1))] font-bold text-ink mt-2 mb-0.5\''), '职位/项目标题不该再垫底纹')
-  assert.ok(!tech.includes('bg-[#f7f4ec]'), '旧的暖米色职位条底纹还在')
+  assert.ok(tech.includes('bg-[#f7f4ec] px-2 py-1 mt-2 mb-0.5'), '职位底纹要保留，用户没让取消')
   assert.ok(!tech.includes('bg-[#eef1f6]'), '旧的冷蓝灰底纹还在')
   assert.ok(!preview.includes('socialAbbr'), '旧的 TEL/MAIL 字段表残留')
 })
