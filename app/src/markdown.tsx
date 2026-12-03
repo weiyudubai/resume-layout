@@ -37,7 +37,6 @@ export function renderMarkdown(md: string, t: MdTheme): React.ReactNode[] {
   let i = 0
   let key = 0
   let chapter = 0
-  let currentSection = ''
 
   while (i < lines.length) {
     const line = lines[i]
@@ -58,7 +57,6 @@ export function renderMarkdown(md: string, t: MdTheme): React.ReactNode[] {
     // 二级标题
     if (trimmed.startsWith('## ')) {
       const text = trimmed.slice(3)
-      currentSection = text
       chapter++
       out.push(
         <div key={key++} className="relative group">
@@ -160,10 +158,9 @@ export function renderMarkdown(md: string, t: MdTheme): React.ReactNode[] {
       continue
     }
 
-    // 普通段落：仅「个人简介」这一节的正文用底纹样式，其余模块素净
-    const isSummary = /简介|介绍|summary|profile/i.test(currentSection)
+    // 普通段落
     out.push(
-      <p key={key++} className={isSummary && t.summary ? t.summary : t.p}>
+      <p key={key++} className={t.p}>
         {renderInline(trimmed)}
       </p>,
     )

@@ -13,8 +13,6 @@ export interface MdTheme {
   th: string
   td: string
   hr: string
-  /** 个人简介段落底纹：只垫在「个人简介」这一节的正文下，其它模块素净 */
-  summary?: string
   /** 创意设计主题：h2 标题下方的高亮笔刷 */
   h2Highlight?: boolean
   /** 分节是否带中文序号（早期学术主题用，现在四套都不启用） */
@@ -55,17 +53,16 @@ export const MD_THEMES: Record<ThemeId, MdTheme> = {
     td: 'border border-rule-strong p-2',
     hr: 'border-rule-strong my-6',
   },
-  // 紧凑：参考 John Doe 那张——章节名细框、职位浅底纹条、箭头 bullet，整页按一页纸密度排。
-  // 原图的亮蓝换成我们的深蓝/古金，保留照片。
+  // 紧凑：参考 John Doe 那张——章节名放大加分隔横线、箭头 bullet，整页按一页纸密度排。
+  // 原图的亮蓝换成我们的深蓝/古金，保留照片。职位/项目标题不再逐段垫底纹，改靠模块标题与横线分隔，突出重点时可用 **加粗**。
   tech: {
     paper: 'p-[calc(36px*var(--pad,1))] font-sans text-ink [&_strong]:text-biz-navy',
-    h2: 'mt-3 mb-1.5 font-mono text-[calc(12px*var(--fs,1))] font-bold uppercase tracking-[0.14em] text-biz-navy flex items-center gap-2 before:content-[""] before:w-4 before:h-px before:bg-gold-ink before:shrink-0',
+    h2: 'mt-4 mb-2 pb-1.5 border-b border-rule-strong font-mono text-[calc(14px*var(--fs,1))] font-bold uppercase tracking-[0.14em] text-biz-navy',
     h3: 'text-[calc(11.5px*var(--fs,1))] font-bold text-ink mt-2 mb-0.5',
     dateSpan: 'font-mono text-[calc(9.5px*var(--fs,1))] tracking-[0.04em] text-ink-2 text-right block -mt-0.5 mb-0.5',
     ul: 'list-none space-y-0 mb-1.5',
     li: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] relative pl-3.5 before:content-["➢"] before:absolute before:left-0 before:text-[calc(8px*var(--fs,1))] before:text-biz-navy',
     p: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] mb-1 text-justify',
-    summary: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] mb-1 text-justify bg-[#f7f4ec] px-2 py-1.5 border-l-2 border-gold-ink',
     table: 'w-full text-[calc(10px*var(--fs,1))] border-collapse mb-2',
     th: 'border-b border-ink/70 px-1.5 py-1 font-mono font-bold text-left text-ink',
     td: 'border-b border-rule px-1.5 py-1 text-[#3a4050]',
