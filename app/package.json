@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node scripts/check_social.mjs && node scripts/check_pagefit.mjs && node scripts/check_shell.mjs && node scripts/check_chapter.mjs && node scripts/check_versions.mjs && node scripts/check_split.mjs && node scripts/check_brand.mjs && node scripts/check_photo.mjs && node scripts/check_export_name.mjs && node scripts/check_layout.mjs && node scripts/check_print.mjs"
+    "test": "node scripts/check_social.mjs && node scripts/check_pagefit.mjs && node scripts/check_shell.mjs && node scripts/check_chapter.mjs && node scripts/check_versions.mjs && node scripts/check_split.mjs && node scripts/check_brand.mjs && node scripts/check_photo.mjs && node scripts/check_export_name.mjs && node scripts/check_layout.mjs && node scripts/check_print.mjs && node scripts/check_templates.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

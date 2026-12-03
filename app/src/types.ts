@@ -12,9 +12,10 @@ export interface ResumeData extends SocialData {
   markdown: string
 }
 
+// 顺序即页签顺序（罗马数字序号跟着走）。商务正式是用户最常用的一套，放在第一个。
 export const THEMES: { id: ThemeId; label: string }[] = [
-  { id: 'minimal', label: '极简风格' },
   { id: 'business', label: '商务正式' },
+  { id: 'minimal', label: '极简风格' },
   { id: 'tech', label: '互联网风' },
   { id: 'academic', label: '学术经典' },
 ]

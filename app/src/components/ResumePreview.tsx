@@ -160,16 +160,18 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
   }
 
   if (theme === 'business') {
+    // 商务正式：用户主要用它压一页纸，抬头区按「信息密、留白少」收紧——
+    // 照片缩小、各行 margin 收紧、联系方式字号降到与正文同档，省下的高度留给正文。
     return (
-      <div className="mb-6 pb-4 flex items-center justify-between gap-6">
+      <div className="mb-4 pb-3 flex items-center justify-between gap-4">
         <div className="flex-1">
-          <div className="w-9 h-px bg-gold-ink mb-3" />
-          <h1 className="text-[calc(36px*var(--fs,1))] font-bold mb-2 text-biz-navy">{name}</h1>
-          <p className="font-mono text-[calc(11.5px*var(--fs,1))] uppercase tracking-[0.18em] text-gold-ink mb-2">
+          <div className="w-9 h-px bg-gold-ink mb-2" />
+          <h1 className="text-[calc(32px*var(--fs,1))] font-bold mb-1.5 text-biz-navy">{name}</h1>
+          <p className="font-mono text-[calc(11.5px*var(--fs,1))] uppercase tracking-[0.18em] text-gold-ink mb-1.5">
             {jobTitle}
           </p>
-          {tagline && <p className="text-[calc(14px*var(--fs,1))] italic text-ink-2 mb-3">{tagline}</p>}
-          <div className={`text-[calc(14px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-3 gap-y-1 ${tagline ? '' : 'mt-1.5'}`}>
+          {tagline && <p className="text-[calc(13px*var(--fs,1))] italic text-ink-2 mb-2">{tagline}</p>}
+          <div className={`text-[calc(12.5px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 ${tagline ? '' : 'mt-1'}`}>
             <ContactItem icon="phone" textClassName="font-semibold text-ink">
               {phone}
             </ContactItem>
@@ -178,14 +180,14 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
           </div>
           <SocialRow
             socials={socials}
-            className="mt-1.5 text-[calc(14px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-5 gap-y-1"
+            className="mt-1 text-[calc(12.5px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-4 gap-y-0.5"
           />
         </div>
         {photo && (
           <img
             src={photo}
             alt="照片"
-            className="w-[calc(128px*var(--photo,1))] h-[calc(160px*var(--photo,1))] object-cover border border-rule-strong"
+            className="w-[calc(112px*var(--photo,1))] h-[calc(140px*var(--photo,1))] object-cover border border-rule-strong"
           />
         )}
       </div>
