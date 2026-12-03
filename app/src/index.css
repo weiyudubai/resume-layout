@@ -103,6 +103,22 @@ body {
   .icon-btn:hover {
     @apply text-gold;
   }
+  /* 悬停即时提示：原生 title 要等约 1 秒、样式不受控，这里悬停即显示 */
+  .tip {
+    @apply relative;
+  }
+  .tip::after {
+    content: attr(data-tip);
+    @apply pointer-events-none absolute left-1/2 top-full z-40 mt-2 -translate-x-1/2 whitespace-nowrap bg-shell-deep border border-edge px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] text-fg opacity-0 transition-opacity;
+  }
+  .tip:hover::after,
+  .tip:focus-visible::after {
+    @apply opacity-100;
+  }
+  /* 最靠右的外壳按钮：提示改为向右对齐，避免伸出窗口被裁 */
+  .tip-right::after {
+    @apply left-auto right-0 translate-x-0;
+  }
 
   /* 下划线输入：表单看起来像一张待填的表，而不是 SaaS 卡片 */
   .line-input {

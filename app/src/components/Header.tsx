@@ -31,7 +31,7 @@ interface Props {
 /** 页签序号用罗马数字：像一份分章节的册子（三套主题） */
 const ROMAN = ['I', 'II', 'III']
 
-/** 外壳图标：暖米用太阳、深海军蓝用月亮，比「深 / 暖」两个字更直观 */
+/** 外壳图标：暖米用太阳、月亮 = 深海军蓝，比「深 / 暖」两个字更直观 */
 const SHELL_ICON = { light: Sun, dark: Moon } as const
 
 /** 顶栏小图标统一规格：13px、细线，和正文同一套笔画粗细 */
@@ -55,6 +55,11 @@ export default function Header({
   onToggleLayout,
 }: Props) {
   const layoutDefaulted = isDefaultLayout(layout)
+  // 外壳切换只留一格：显示当前外壳图标，点它切到另一档
+  const ShellIcon = SHELL_ICON[shell]
+  const nextShell: ShellId = shell === 'dark' ? 'light' : 'dark'
+  const shellName = SHELLS.find((s) => s.id === shell)?.name ?? shell
+  const nextShellName = SHELLS.find((s) => s.id === nextShell)?.name ?? nextShell
   return (
     <header className="h-[58px] shrink-0 flex items-stretch gap-9 px-6 bg-shell border-b border-edge relative z-20">
       {/* 字标：古金方章 + 衬线字，像旧刊左上角的刊记 */}
@@ -115,11 +120,11 @@ export default function Header({
       <div className="flex-1" />
 
       <div className="flex items-center gap-2.5">
-        {/* 次要操作只留图标，悬停/无障碍读出功能名，省下顶栏文字空间 */}
-        <button onClick={onDownloadImage} title="下载为图片" aria-label="存图" className="icon-btn">
+        {/* 次要操作只留图标，悬停即时显示功能名，省下顶栏文字空间 */}
+        <button onClick={onDownloadImage} data-tip="下载为图片" aria-label="存图" className="icon-btn tip">
           <Glyph icon={ImageDown} />
         </button>
-        <button onClick={onCopyImage} title="复制图片到剪贴板" aria-label="复制图片" className="icon-btn">
+        <button onClick={onCopyImage} data-tip="复制图片到剪贴板" aria-label="复制图片" className="icon-btn tip">
           <Glyph icon={Copy} />
         </button>
         {/* PDF 是主操作，保留文字 */}
@@ -131,9 +136,9 @@ export default function Header({
         {/* 版本管理放到导出之后；有存档时点一个金点，不再显示数字 */}
         <button
           onClick={onOpenVersions}
-          title={`简历版本管理（${versionCount} 份）`}
+          data-tip={`简历版本管理（${versionCount} 份）`}
           aria-label="简历版本管理"
-          className={`icon-btn relative ${versionCount ? 'text-gold' : ''}`}
+          className={`icon-btn tip relative ${versionCount ? 'text-gold' : ''}`}
         >
           <Glyph icon={Archive} />
           {versionCount > 0 && (
@@ -141,27 +146,15 @@ export default function Header({
           )}
         </button>
 
-        {/* 外壳切换：太阳 = 暖米，月亮 = 深海军蓝。纸面不受影响，始终白纸黑字 */}
-        <div className="flex items-stretch border border-edge ml-3" title="切换外壳配色">
-          {SHELLS.map((s) => {
-            const active = shell === s.id
-            const Icon = SHELL_ICON[s.id]
-            return (
-              <button
-                key={s.id}
-                onClick={() => onShellChange(s.id)}
-                aria-pressed={active}
-                aria-label={`外壳：${s.name}`}
-                title={`外壳：${s.name}`}
-                className={`w-9 h-9 flex items-center justify-center transition-colors border-l border-edge first:border-l-0 ${
-                  active ? 'bg-gold/20 text-gold' : 'text-fg-3 hover:text-fg-2'
-                }`}
-              >
-                <Icon size={15} strokeWidth={1.5} aria-hidden />
-              </button>
-            )
-          })}
-        </div>
+        {/* 外壳切换：只留一格，显示当前外壳（月亮=深海军蓝／太阳=暖米），点它切到另一档 */}
+        <button
+          onClick={() => onShellChange(nextShell)}
+          aria-label={`外壳：当前${shellName}，点击切换到${nextShellName}`}
+          data-tip={`当前${shellName} · 点击切换到${nextShellName}`}
+          className="tip tip-right w-9 h-9 ml-3 flex items-center justify-center border border-edge text-gold transition-colors hover:bg-gold/10"
+        >
+          <ShellIcon size={15} strokeWidth={1.5} aria-hidden />
+        </button>
       </div>
     </header>
   )

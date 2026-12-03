@@ -100,8 +100,9 @@ check('外壳切换用太阳和月亮', () => {
 
 /** SHELLS 里的中文名是给 aria-label / title 用的，图标化了也不能删 */
 check('日月的无障碍文案仍带外壳全称', () => {
-  assert.ok(header.includes('aria-label={`外壳：${s.name}`}'))
-  assert.ok(header.includes('title={`外壳：${s.name}`}'))
+  // 改成单格后不再按 s.name 逐个渲染，提示要带当前档与目标档的全称
+  assert.ok(header.includes('data-tip={`当前${shellName} · 点击切换到${nextShellName}`}'))
+  assert.ok(header.includes('aria-label={`外壳：当前${shellName}，点击切换到${nextShellName}`}'))
 })
 
 check('电话 / 邮箱图标是细线矢量，跟地球图标同一套描边', () => {

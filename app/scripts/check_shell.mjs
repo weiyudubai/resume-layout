@@ -102,9 +102,16 @@ check('App 把外壳写到根元素并用同一个键持久化', () => {
   assert.ok(appSrc.includes("'resume-assistant-shell'"))
 })
 
-check('顶栏有外壳切换器', () => {
-  assert.ok(headerSrc.includes('SHELLS.map'), '切换器应按 SHELLS 渲染')
+check('顶栏有单格外外壳切换器', () => {
+  assert.ok(!headerSrc.includes('SHELLS.map'), '应只留一格，不再把两档并列渲染')
+  assert.ok(headerSrc.includes('nextShell'), '应显示当前外壳、点击切到另一档')
   assert.ok(headerSrc.includes('onShellChange'), '切换器应能回调切换')
+})
+
+check('图标按钮有悬停即时提示样式', () => {
+  assert.match(css, /\.tip::after/, '应有 tip 伪元素提示')
+  assert.match(css, /content:\s*attr\(data-tip\)/, '提示内容取自 data-tip')
+  assert.ok(!headerSrc.includes('title="下载为图片"'), '不应再依赖原生 title')
 })
 
 check('纸面永远是白纸：外壳变了也不影响打印', () => {
