@@ -1,6 +1,6 @@
 import { forwardRef, type CSSProperties, type ReactNode } from 'react'
 import type { ResumeData, ThemeId } from '../types'
-import { socialAbbr, socialEntries, type SocialEntry } from '../social'
+import { socialEntries, type SocialEntry } from '../social'
 import { MD_THEMES } from '../themes'
 import { renderMarkdown } from '../markdown'
 import { type LayoutTune } from '../layout'
@@ -16,7 +16,7 @@ interface Props {
  * 一条社媒的文案口径：
  * - legacy：公众号 / 小红书 显示「平台名 + 账号」，GitHub 显示完整地址（商务正式、学术经典沿用原样）
  * - tagged：三个平台统一成「平台名 + 账号」，读起来是一组
- * - bare：只显示账号（互联网风的字段表已经有 WX / RED / GH 标签列）
+ * - bare：只显示账号（清爽版/密集版/学术版的紧凑抬头只放账号）
  */
 type SocialVariant = 'legacy' | 'tagged' | 'bare'
 
@@ -116,44 +116,40 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
   const socials = socialEntries(data)
 
   if (theme === 'minimal') {
-    // 极简风格：衬线大名 + 双线抬头（letterpress 的双线压印），靛蓝只标栏目
+    // 清爽版：参考 Terry Chen 那张——姓名在左、联系方式竖排在右、一条细线收住页眉。
+    // 保留我们的衬线姓名 + 深蓝/古金，照片放到最右；信息密、留白少，给正文多留一页的空间。
     return (
-      <div className="mb-8">
-        <div className="flex items-start justify-between gap-8">
+      <div className="mb-3 border-b border-rule-strong pb-2.5">
+        <div className="flex items-start justify-between gap-5">
           <div className="flex-1 min-w-0">
-            <h1 className="font-serif text-[calc(34px*var(--fs,1))] leading-[calc(1.12*var(--lh,1))] tracking-[0.02em] text-ink">
+            <h1 className="font-serif text-[calc(30px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))] tracking-[0.02em] text-ink">
               {name}
             </h1>
-            <p className="font-mono text-[calc(11px*var(--fs,1))] uppercase tracking-[0.2em] text-gold-ink mt-3">
+            <p className="font-mono text-[calc(11px*var(--fs,1))] uppercase tracking-[0.16em] text-biz-navy mt-1">
               {jobTitle}
             </p>
             {tagline && (
-              <p className="font-serif text-[calc(12px*var(--fs,1))] italic text-ink-2 mt-2.5 leading-[calc(1.625*var(--lh,1))]">
+              <p className="text-[calc(11.5px*var(--fs,1))] italic text-ink-2 mt-1 leading-[calc(1.5*var(--lh,1))]">
                 {tagline}
               </p>
             )}
+          </div>
+          <div className="flex flex-col items-end gap-0.5 text-[calc(10.5px*var(--fs,1))] text-ink-2 shrink-0">
+            {phone && <ContactItem icon="phone">{phone}</ContactItem>}
+            {email && <ContactItem icon="mail">{email}</ContactItem>}
+            <SocialRow
+              socials={socials}
+              variant="bare"
+              className="flex flex-col items-end gap-0.5"
+            />
           </div>
           {photo && (
             <img
               src={photo}
               alt="照片"
-              className="w-[calc(84px*var(--photo,1))] h-[calc(104px*var(--photo,1))] object-cover border border-rule-strong"
+              className="w-[calc(68px*var(--photo,1))] h-[calc(86px*var(--photo,1))] object-cover border border-rule-strong shrink-0"
             />
           )}
-        </div>
-
-        {/* 双线抬头：上粗下细，中间留白 */}
-        <div className="mt-6 border-t-[2.5px] border-ink border-b border-rule-strong pb-3 pt-2.5">
-          {/* 元信息带（电话 / 邮箱 / 社媒）统一用无衬线，和衬线大名字拉开一档 */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[calc(11px*var(--fs,1))] text-ink-2">
-            {phone && <ContactItem icon="phone">{phone}</ContactItem>}
-            {email && <ContactItem icon="mail">{email}</ContactItem>}
-          </div>
-          <SocialRow
-            socials={socials}
-            variant="tagged"
-            className="mt-2 font-mono text-[calc(11px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-6 gap-y-1"
-          />
         </div>
       </div>
     )
@@ -195,87 +191,76 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
   }
 
   if (theme === 'tech') {
-    // 互联网风：等宽的字段表，像终端里的参数清单；标签 TEL/MAIL 保留，值前配细线图标
-    const fields: { k: string; v: ReactNode }[] = [
-      { k: 'TEL', v: phone ? <ContactItem icon="phone">{phone}</ContactItem> : null },
-      { k: 'MAIL', v: email ? <ContactItem icon="mail">{email}</ContactItem> : null },
-    ].filter((f) => f.v)
-
+    // 密集版：参考 John Doe 那张——居中姓名 + 一行联系方式，章节名带细框、职位带浅底纹。
+    // 用我们的深蓝/古金替代原图的亮蓝，照片放在右侧，整页按「一页塞下」的密度排。
     return (
-      <div className="mb-7">
-        <div className="flex items-start justify-between gap-6">
-          <div className="flex-1 min-w-0">
-            <div className="w-9 h-px bg-gold-ink mb-3.5" />
-            <h1 className="text-[calc(38px*var(--fs,1))] font-bold leading-[calc(1*var(--lh,1))] tracking-[-0.02em] text-ink">
+      <div className="mb-3">
+        <div className="flex items-center justify-between gap-4">
+          {/* 左侧占位：有照片时姓名仍保持视觉居中 */}
+          {photo && <div className="w-[calc(88px*var(--photo,1))] shrink-0" />}
+          <div className="flex-1 text-center min-w-0">
+            <h1 className="text-[calc(26px*var(--fs,1))] font-bold tracking-[0.16em] leading-[calc(1.2*var(--lh,1))] text-ink">
               {name}
             </h1>
-            <p className="font-mono text-[calc(12px*var(--fs,1))] text-gold-ink tracking-[0.1em] mt-3 uppercase">
+            <p className="font-mono text-[calc(10px*var(--fs,1))] uppercase tracking-[0.18em] text-gold-ink mt-1">
               {jobTitle}
             </p>
-            {tagline && <p className="text-[calc(12.5px*var(--fs,1))] text-ink-2 mt-2 leading-[calc(1.625*var(--lh,1))]">{tagline}</p>}
+            {tagline && <p className="text-[calc(10.5px*var(--fs,1))] italic text-ink-2 mt-1">{tagline}</p>}
+            <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10px*var(--fs,1))] text-ink-2">
+              {phone && <ContactItem icon="phone">{phone}</ContactItem>}
+              {email && <ContactItem icon="mail">{email}</ContactItem>}
+              <SocialRow
+                socials={socials}
+                variant="bare"
+                className="flex flex-wrap items-center gap-x-3 gap-y-0.5"
+              />
+            </div>
           </div>
           {photo && (
             <img
               src={photo}
               alt="照片"
-              className="w-[calc(84px*var(--photo,1))] h-[calc(84px*var(--photo,1))] object-cover border border-rule-strong"
+              className="w-[calc(88px*var(--photo,1))] h-[calc(88px*var(--photo,1))] object-cover border border-rule-strong shrink-0"
             />
           )}
-        </div>
-
-        {/* 字段表：标签 / 值 两列 */}
-        <div className="mt-5 border-t border-ink">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-0 pt-2.5 font-mono text-[calc(11px*var(--fs,1))]">
-            {fields.map((f) => (
-              <div key={f.k} className="flex gap-3 py-[3px] border-b border-rule">
-                <span className="text-ink-2 w-11 shrink-0">{f.k}</span>
-                <span className="text-ink truncate">{f.v}</span>
-              </div>
-            ))}
-            {socials.map((s) => (
-              <div key={s.kind} className="flex gap-3 py-[3px] border-b border-rule">
-                <span className="text-ink-2 w-11 shrink-0 uppercase">{socialAbbr(s.kind)}</span>
-                <span className="text-ink truncate">
-                  <SocialItem entry={s} variant="bare" />
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     )
   }
 
-  // academic：居中的扉页，金线领起，像一份论文的题名页
+  // 学术版：保留居中题名页的气质（衬线姓名 + 古金短线），按两张参考做紧凑化。
+  // 章标题仍用两侧发丝线，正文压到一页密度；照片在右，左侧占位保持视觉居中。
   return (
-    <div className="mb-8 border-b border-rule-strong pb-6 flex items-center gap-6">
-      {/* 左侧占位：让文字在照片存在时仍保持视觉居中 */}
-      {photo && <div className="w-[calc(112px*var(--photo,1))] shrink-0" />}
-      <div className="flex-1 text-center min-w-0">
-        <div className="w-10 h-px bg-gold-ink mx-auto mb-3" />
-        <h1 className="font-serif text-[calc(36px*var(--fs,1))] font-bold tracking-[0.06em] mb-2.5 text-ink">
-          {name}
-        </h1>
-        <p className="font-mono text-[calc(11px*var(--fs,1))] uppercase tracking-[0.2em] text-gold-ink mb-2">
-          {jobTitle}
-        </p>
-        {tagline && <p className="font-serif text-[calc(13px*var(--fs,1))] italic text-ink-2 mb-3">{tagline}</p>}
-        <div className={`text-[calc(14px*var(--fs,1))] text-ink-2 flex justify-center flex-wrap items-center gap-x-6 gap-y-1 ${tagline ? '' : 'mt-1.5'}`}>
-          <ContactItem icon="phone">{phone}</ContactItem>
-          <ContactItem icon="mail">{email}</ContactItem>
+    <div className="mb-3 border-b border-rule-strong pb-2">
+      <div className="flex items-center justify-between gap-4">
+        {photo && <div className="w-[calc(80px*var(--photo,1))] shrink-0" />}
+        <div className="flex-1 text-center min-w-0">
+          <div className="w-8 h-px bg-gold-ink mx-auto mb-1.5" />
+          <h1 className="font-serif text-[calc(28px*var(--fs,1))] font-bold tracking-[0.08em] text-ink">
+            {name}
+          </h1>
+          <p className="font-mono text-[calc(10px*var(--fs,1))] uppercase tracking-[0.18em] text-gold-ink mt-1">
+            {jobTitle}
+          </p>
+          {tagline && <p className="font-serif text-[calc(11px*var(--fs,1))] italic text-ink-2 mt-1">{tagline}</p>}
+          <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10.5px*var(--fs,1))] text-ink-2">
+            <ContactItem icon="phone">{phone}</ContactItem>
+            <ContactItem icon="mail">{email}</ContactItem>
+            <SocialRow
+              socials={socials}
+              variant="bare"
+              className="flex flex-wrap items-center gap-x-3 gap-y-0.5"
+            />
+          </div>
         </div>
-        <SocialRow
-          socials={socials}
-          className="mt-1.5 text-[calc(14px*var(--fs,1))] text-ink-2 flex justify-center flex-wrap items-center gap-x-6 gap-y-1"
-        />
+        {photo && (
+          <img
+            src={photo}
+            alt="照片"
+            className="w-[calc(80px*var(--photo,1))] h-[calc(104px*var(--photo,1))] object-cover shrink-0 border border-rule-strong"
+          />
+        )}
       </div>
-      {photo && (
-        <img
-          src={photo}
-          alt="照片"
-          className="w-[calc(112px*var(--photo,1))] h-[calc(144px*var(--photo,1))] object-cover shrink-0 border border-rule-strong"
-        />
-      )}
     </div>
   )
 }

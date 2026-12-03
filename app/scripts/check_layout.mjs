@@ -157,15 +157,15 @@ check('themes.ts：四套主题的字号/行距/页边距都走 calc(var(--fs|--
   assert.equal(/text-\[\d+(\.\d+)?px\]/.test(themes), false, 'themes 仍有裸 px 字号')
 })
 
-check('themes.ts：默认基准值没被改坏（仍含原 px 数字）', () => {
-  // calc 里必须带着原基准，默认 var=1 才等于现状
-  assert.match(themes, /calc\(12\.5px\*var\(--fs,1\)\)/) // minimal li/p
-  assert.match(themes, /calc\(13\.5px\*var\(--fs,1\)\)/) // business li/p
-  assert.match(themes, /calc\(12px\*var\(--fs,1\)\)/) // tech li/p
-  assert.match(themes, /calc\(1\.9\*var\(--lh,1\)\)/) // minimal leading
-  assert.match(themes, /calc\(1\.78\*var\(--lh,1\)\)/) // tech leading
-  assert.match(themes, /calc\(48px\*var\(--pad,1\)\)/) // minimal / academic 原 p-12
-  assert.match(themes, /calc\(40px\*var\(--pad,1\)\)/) // business / tech 原 p-10
+check('themes.ts：默认基准值与当前四套模板一致（calc 里都带着 var）', () => {
+  // calc 里必须带着基准值，默认 var=1 才等于当前模板；三套新模板按 YC 参考做了紧凑化
+  assert.match(themes, /calc\(11\.5px\*var\(--fs,1\)\)/) // 清爽版 li/p
+  assert.match(themes, /calc\(13\.5px\*var\(--fs,1\)\)/) // 商务正式 li/p
+  assert.match(themes, /calc\(10\.5px\*var\(--fs,1\)\)/) // 密集版 li/p
+  assert.match(themes, /calc\(1\.55\*var\(--lh,1\)\)/) // 清爽版 leading
+  assert.match(themes, /calc\(1\.5\*var\(--lh,1\)\)/) // 密集版 leading
+  assert.match(themes, /calc\(40px\*var\(--pad,1\)\)/) // 商务 / 清爽 / 学术 p-10
+  assert.match(themes, /calc\(36px\*var\(--pad,1\)\)/) // 密集版 p-9
 })
 
 check('themes.ts：二级标题明显大于正文与三级标题（用户要求跟正文拉开）', () => {
