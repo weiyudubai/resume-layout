@@ -210,7 +210,8 @@ body {
   aside,
   .panel-divider,
   .stage-ruler,
-  .stage-caption {
+  .stage-caption,
+  .toast-notice {
     display: none !important;
   }
 

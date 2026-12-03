@@ -27,7 +27,7 @@ git clone https://github.com/weiyudubai/resume-layout.git
 cd resume-layout/app
 npm install
 npm run dev      # 打开 http://localhost:5173
-npm test         # 运行校验脚本
+npm test         # 运行 11 组校验脚本（含打印导出）
 ```
 
 ## 构建
@@ -65,4 +65,5 @@ app/                  源码（Vite 项目）
 
 - 默认数据是示例「张三」，第一次打开可以直接改
 - 导出 PDF 时建议选 A4、边距「默认」或「无」，并关掉浏览器自带的页眉页脚
+- 导出 PDF 不会带上界面的操作提示（比如刚删完存档时底部那句「已删除该存档」），打印时会自动藏起来
 - 仓库不包含任何个人简历数据

@@ -509,7 +509,7 @@ export default function App() {
 
       {/* 版本操作的即时反馈 */}
       {versionMsg && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-shell border border-gold/60 font-mono text-[11px] tracking-[0.06em] text-fg shadow-lg">
+        <div className="toast-notice fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-shell border border-gold/60 font-mono text-[11px] tracking-[0.06em] text-fg shadow-lg">
           {versionMsg}
         </div>
       )}
