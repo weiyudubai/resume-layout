@@ -122,7 +122,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
       <div className="mb-3 border-b border-rule-strong pb-2.5">
         <div className="flex items-start justify-between gap-5">
           <div className="flex-1 min-w-0">
-            <h1 className="font-serif text-[calc(30px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))] tracking-[0.02em] text-ink">
+            <h1 className="font-serif text-[calc(48px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))] tracking-[0.02em] text-ink">
               {name}
             </h1>
             <p className="font-mono text-[calc(11px*var(--fs,1))] uppercase tracking-[0.16em] text-biz-navy mt-1">

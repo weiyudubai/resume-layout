@@ -63,6 +63,7 @@ check('简约（原极简）：姓名在左、联系方式竖排在右、保留�
   assert.ok(preview.includes('w-[calc(68px*var(--photo,1))] h-[calc(86px*var(--photo,1))]'))
   assert.ok(themes.includes('p-[calc(40px*var(--pad,1))] font-serif text-ink [&_strong]:text-biz-navy'))
   assert.ok(!themes.includes('p-[calc(48px*var(--pad,1))] font-serif text-ink'), '旧的极简正文边距还在')
+  assert.ok(preview.includes('font-serif text-[calc(48px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))]'), '简约姓名要放大到 48px，接近参考图的分量')
 })
 
 check('紧凑（原互联网）：居中姓名 + 放大带下横线的模块标题 + 暖米色职位条 + 照片', () => {
