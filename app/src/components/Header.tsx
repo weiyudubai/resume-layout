@@ -28,8 +28,8 @@ interface Props {
   onToggleLayout: () => void
 }
 
-/** 页签序号用罗马数字：像一份分章节的册子 */
-const ROMAN = ['I', 'II', 'III', 'IV']
+/** 页签序号用罗马数字：像一份分章节的册子（三套主题） */
+const ROMAN = ['I', 'II', 'III']
 
 /** 外壳图标：暖米用太阳、深海军蓝用月亮，比「深 / 暖」两个字更直观 */
 const SHELL_ICON = { light: Sun, dark: Moon } as const
@@ -95,7 +95,7 @@ export default function Header({
             </button>
           )
         })}
-        {/* 排版微调：作为低调的第 5 项放在模板旁；点开在顶栏下方展开一行工具条 */}
+        {/* 排版微调：作为低调的第 4 项放在模板旁；点开在顶栏下方展开一行工具条 */}
         <button
           onClick={onToggleLayout}
           aria-expanded={layoutOpen}
@@ -122,10 +122,10 @@ export default function Header({
         <button onClick={onCopyImage} title="复制图片到剪贴板" aria-label="复制图片" className="icon-btn">
           <Glyph icon={Copy} />
         </button>
-        {/* 导出 PDF 是主操作，保留文字 */}
+        {/* PDF 是主操作，保留文字 */}
         <button onClick={onExportPdf} title="导出 PDF（浏览器打印，可选「存储为 PDF」）" className="btn btn-solid">
           <Glyph icon={FileDown} />
-          导出 PDF
+          PDF
           <span className="font-mono text-[11px] opacity-75">{pages} 页</span>
         </button>
         {/* 版本管理放到导出之后；有存档时点一个金点，不再显示数字 */}

@@ -1,4 +1,4 @@
-// 章节序号工具的回归校验：序号函数保留，但按用户要求四套模板都不启用中文序号。
+// 章节序号工具的回归校验：序号函数保留，但按用户要求三套模板都不启用中文序号。
 // 跑法：cd app && npm test
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -43,9 +43,9 @@ check('越界或非法值退回原样', () => {
 const themesSrc = read('../src/themes.ts')
 const mdSrc = read('../src/markdown.tsx')
 
-check('四套模板都不带中文序号（用户觉得一二三区分栏目很奇怪）', () => {
+check('三套模板都不带中文序号（用户觉得一二三区分栏目很奇怪）', () => {
   // 按主题块切开再判断，避免跨块误匹配
-  const ids = ['minimal', 'business', 'tech', 'academic']
+  const ids = ['business', 'tech', 'academic']
   const numbered = ids.filter((id) => {
     const start = themesSrc.indexOf(`${id}: {`)
     assert.ok(start >= 0, `themes.ts 里找不到 ${id}`)

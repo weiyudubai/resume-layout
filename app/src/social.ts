@@ -20,7 +20,7 @@ export interface SocialEntry {
   label: string
   /** 纸面上展示的文字（GitHub 是完整地址，给旧版模板用） */
   text: string
-  /** 账号本体（GitHub 是用户名），紧凑版式用这个 */
+  /** 账号本体（GitHub 是用户名），精炼/典雅的 bare 版式用这个 */
   handle: string
   /** 可点击链接（GitHub / 小红书主页 / 个人网站有） */
   href?: string

@@ -197,12 +197,18 @@ check('parseVersions：缺字段的旧存档用默认值补齐', () => {
   assert.equal(v.data.email, 'zhangsan@example.com')
   assert.equal(v.data.markdown, '## 只剩正文')
   assert.equal(v.name, '未命名')
-  assert.equal(v.theme, 'tech', '主题不认识时回退')
+  assert.equal(v.theme, 'business', '主题不认识时回退到正式')
 })
 
 check('parseVersions 认识的主题原样保留', () => {
   const raw = JSON.stringify([version({ theme: 'academic' })])
   assert.equal(parseVersions(raw)[0].theme, 'academic')
+  assert.equal(parseVersions(JSON.stringify([version({ theme: 'tech' })]))[0].theme, 'tech')
+})
+
+check('parseVersions：已删除的「简约」(minimal) 存档回退到正式', () => {
+  const raw = JSON.stringify([version({ theme: 'minimal' })])
+  assert.equal(parseVersions(raw)[0].theme, 'business', '旧存档里的简约主题应回退到正式')
 })
 
 check('备份文件导出再导入，内容一致', () => {

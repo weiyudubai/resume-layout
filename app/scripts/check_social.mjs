@@ -70,7 +70,7 @@ check('社媒按 公众号 → 小红书 → GitHub 排序，GitHub 带链接', 
   assert.equal(entries[2].href, 'https://github.com/example')
 })
 
-check('handle 字段给紧凑版式用：GitHub 只给账号名', () => {
+check('handle 字段给精炼/典雅的 bare 版式用：GitHub 只给账号名', () => {
   const entries = socialEntries({
     wechat: '示例账号',
     xiaohongshu: '示例账号',

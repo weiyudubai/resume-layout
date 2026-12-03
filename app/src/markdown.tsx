@@ -61,7 +61,7 @@ export function renderMarkdown(md: string, t: MdTheme): React.ReactNode[] {
       out.push(
         <div key={key++} className="relative group">
           <h2 className={t.h2}>
-            {/* 可选：主题开了 numbered 时分节前加中文序号，序号由渲染器生成；现四套都不开 */}
+            {/* 可选：主题开了 numbered 时分节前加中文序号，序号由渲染器生成；现三套都不开 */}
             {t.numbered && (
               <span className="font-mono text-[0.75em] tracking-[0.1em] text-gold-ink">
                 {chineseNumeral(chapter)}

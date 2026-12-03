@@ -89,8 +89,8 @@ check('顶栏五个动作按钮都有图标（含排版开关）', () => {
   assert.equal((header.match(/<Glyph icon=/g) ?? []).length, 5, '应当正好五个按钮带图标')
 })
 
-check('按钮文案已从「打印 PDF」改成「导出 PDF」', () => {
-  assert.ok(header.includes('导出 PDF'), '顶栏没找到「导出 PDF」')
+check('主按钮文案简化为「PDF」', () => {
+  assert.match(header, /^\s+PDF\s*$/m, '顶栏主按钮文案应为单独的「PDF」')
   assert.ok(!header.includes('打印 PDF'), '还留着「打印 PDF」')
 })
 
@@ -123,12 +123,12 @@ check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
   // 共用组件必须在场，且四套主题的头部各渲染一次电话 + 邮箱
   assert.ok(/function ContactItem\b/.test(preview), '缺共用的 ContactItem')
   const uses = preview.split('ContactItem').length - 1
-  assert.ok(uses >= 8, `ContactItem 出现 ${uses} 次，四套主题的电话邮箱应都覆盖到`)
+  assert.ok(uses >= 6, `ContactItem 出现 ${uses} 次，三套主题的电话邮箱应都覆盖到`)
   const phones = (preview.match(/<ContactItem icon="phone"[^>]*>/g) || []).length
   const mails = (preview.match(/<ContactItem icon="mail"[^>]*>/g) || []).length
-  assert.equal(phones, 4, `电话图标出现 ${phones} 次，四套主题应各一次`)
-  assert.equal(mails, 4, `邮箱图标出现 ${mails} 次，四套主题应各一次`)
-  // 紧凑已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
+  assert.equal(phones, 3, `电话图标出现 ${phones} 次，三套主题应各一次`)
+  assert.equal(mails, 3, `邮箱图标出现 ${mails} 次，三套主题应各一次`)
+  // 精炼已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
   assert.ok(!/k: 'TEL'/.test(preview), '旧字段表 TEL 残留')
   assert.ok(!/k: 'MAIL'/.test(preview), '旧字段表 MAIL 残留')
 })

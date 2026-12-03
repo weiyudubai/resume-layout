@@ -16,7 +16,7 @@ interface Props {
  * 一条社媒的文案口径：
  * - legacy：公众号 / 小红书 显示「平台名 + 账号」，GitHub 显示完整地址（正式、学术沿用原样）
  * - tagged：三个平台统一成「平台名 + 账号」，读起来是一组
- * - bare：只显示账号（简约/紧凑/学术的紧凑抬头只放账号）
+ * - bare：只显示账号（精炼/典雅的紧凑抬头只放账号）
  */
 type SocialVariant = 'legacy' | 'tagged' | 'bare'
 
@@ -89,7 +89,7 @@ function SocialRow({
 }
 
 /**
- * 电话 / 邮箱：图标 + 文本，四套主题共用。
+ * 电话 / 邮箱：图标 + 文本，三套主题共用。
  * 细线描边跟社媒的地球图标同一套，缩小到 0.9em 也不抢正文；纸面是矢量，打印不会糊。
  */
 function ContactItem({
@@ -114,41 +114,6 @@ function ContactItem({
 function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
   const { name, jobTitle, phone, email, photo } = data
   const socials = socialEntries(data)
-
-  if (theme === 'minimal') {
-    // 简约：参考 Terry Chen 那张——姓名在左、联系方式竖排在右、一条细线收住页眉。
-    // 保留我们的衬线姓名 + 深蓝/古金，照片放到最右；信息密、留白少，给正文多留一页的空间。
-    return (
-      <div className="mb-3 border-b border-rule-strong pb-2.5">
-        <div className="flex items-start justify-between gap-5">
-          <div className="flex-1 min-w-0">
-            <h1 className="font-serif text-[calc(48px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))] tracking-[0.02em] text-ink">
-              {name}
-            </h1>
-            <p className="font-mono text-[calc(11px*var(--fs,1))] uppercase tracking-[0.16em] text-biz-navy mt-1">
-              {jobTitle}
-            </p>
-          </div>
-          <div className="flex flex-col items-end gap-0.5 text-[calc(10.5px*var(--fs,1))] text-ink-2 shrink-0">
-            {phone && <ContactItem icon="phone">{phone}</ContactItem>}
-            {email && <ContactItem icon="mail">{email}</ContactItem>}
-            <SocialRow
-              socials={socials}
-              variant="bare"
-              className="flex flex-col items-end gap-0.5"
-            />
-          </div>
-          {photo && (
-            <img
-              src={photo}
-              alt="照片"
-              className="w-[calc(68px*var(--photo,1))] h-[calc(86px*var(--photo,1))] object-cover border border-rule-strong shrink-0"
-            />
-          )}
-        </div>
-      </div>
-    )
-  }
 
   if (theme === 'business') {
     // 正式：用户主要用它压一页纸，抬头区按「信息密、留白少」收紧——
@@ -184,8 +149,8 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
   }
 
   if (theme === 'tech') {
-    // 紧凑：参考 John Doe 那张——居中姓名 + 一行联系方式，章节名带细框、职位带浅底纹。
-    // 用我们的深蓝/古金替代原图的亮蓝，照片放在右侧，整页按「一页塞下」的密度排。
+    // 精炼：参考 John Doe 那张——居中姓名 + 一行联系方式，章节名带细框、职位带浅底纹。
+    // 用我们的深蓝/古金替代原图的亮蓝，照片放在右侧按原比例显示，整页按「一页塞下」的密度排。
     return (
       <div className="mb-3">
         <div className="flex items-center justify-between gap-4">
@@ -220,7 +185,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
     )
   }
 
-  // 学术：保留居中题名页的气质（衬线姓名 + 古金短线），按两张参考做紧凑化。
+  // 典雅：保留居中题名页的气质（衬线姓名 + 古金短线），按参考做紧凑化。
   // 章标题仍用两侧发丝线，正文压到一页密度；照片在右，左侧占位保持视觉居中。
   return (
     <div className="mb-3">

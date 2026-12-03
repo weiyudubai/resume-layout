@@ -49,7 +49,8 @@ function loadData(): ResumeData {
 
 function loadTheme(): ThemeId {
   const t = loadJSON(THEME_KEY)
-  return THEMES.some((x) => x.id === t) ? (t as ThemeId) : 'tech'
+  // 旧存档/旧工作副本里若存着已删除的「简约」(minimal) 或不认识的值，统一回退到「正式」
+  return THEMES.some((x) => x.id === t) ? (t as ThemeId) : 'business'
 }
 
 /** 读上次选的外壳；读不到或值不认识就用默认的深海军蓝 */

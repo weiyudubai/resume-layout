@@ -144,9 +144,9 @@ check('scaleLabel：百分比文案', () => {
   assert.equal(scaleLabel(2), '200%')
 })
 
-check('themes.ts：四套主题的字号/行距/页边距都走 calc(var(--fs|--lh|--pad))', () => {
-  // 四套主题各有一段，逐一确认含 fs / lh / pad 变量
-  for (const id of ['minimal', 'business', 'tech', 'academic']) {
+check('themes.ts：三套主题的字号/行距/页边距都走 calc(var(--fs|--lh|--pad))', () => {
+  // 三套主题各有一段，逐一确认含 fs / lh / pad 变量
+  for (const id of ['business', 'tech', 'academic']) {
     const start = themes.indexOf(`${id}: {`)
     assert.ok(start >= 0, `themes 缺 ${id}`)
     const end = themes.indexOf('\n  },', start)
@@ -159,15 +159,15 @@ check('themes.ts：四套主题的字号/行距/页边距都走 calc(var(--fs|--
   assert.equal(/text-\[\d+(\.\d+)?px\]/.test(themes), false, 'themes 仍有裸 px 字号')
 })
 
-check('themes.ts：默认基准值与当前四套模板一致（calc 里都带着 var）', () => {
-  // calc 里必须带着基准值，默认 var=1 才等于当前模板；三套新模板按 YC 参考做了紧凑化
-  assert.match(themes, /calc\(11\.5px\*var\(--fs,1\)\)/) // 简约 li/p
+check('themes.ts：默认基准值与当前三套模板一致（calc 里都带着 var）', () => {
+  // calc 里必须带着基准值，默认 var=1 才等于当前模板；两套新模板按 YC 参考做了紧凑化
   assert.match(themes, /calc\(13\.5px\*var\(--fs,1\)\)/) // 正式 li/p
-  assert.match(themes, /calc\(10\.5px\*var\(--fs,1\)\)/) // 紧凑 li/p
-  assert.match(themes, /calc\(1\.55\*var\(--lh,1\)\)/) // 简约 leading
-  assert.match(themes, /calc\(1\.5\*var\(--lh,1\)\)/) // 紧凑 leading
-  assert.match(themes, /calc\(40px\*var\(--pad,1\)\)/) // 商务 / 清爽 / 学术 p-10
-  assert.match(themes, /calc\(36px\*var\(--pad,1\)\)/) // 紧凑 p-9
+  assert.match(themes, /calc\(10\.5px\*var\(--fs,1\)\)/) // 精炼 li/p
+  assert.match(themes, /calc\(12px\*var\(--fs,1\)\)/) // 典雅 li/p
+  assert.match(themes, /calc\(1\.5\*var\(--lh,1\)\)/) // 精炼 leading
+  assert.match(themes, /calc\(1\.55\*var\(--lh,1\)\)/) // 典雅 leading
+  assert.match(themes, /calc\(40px\*var\(--pad,1\)\)/) // 正式 / 典雅 p-10
+  assert.match(themes, /calc\(36px\*var\(--pad,1\)\)/) // 精炼 p-9
 })
 
 check('themes.ts：二级标题明显大于正文与三级标题（用户要求跟正文拉开）', () => {
@@ -176,7 +176,7 @@ check('themes.ts：二级标题明显大于正文与三级标题（用户要求�
     assert.ok(m, `${key} 未接 --fs`)
     return Number(m[1])
   }
-  for (const id of ['minimal', 'business', 'tech', 'academic']) {
+  for (const id of ['business', 'tech', 'academic']) {
     const start = themes.indexOf(`${id}: {`)
     const end = themes.indexOf('\n  },', start)
     const block = themes.slice(start, end)
@@ -263,7 +263,7 @@ check('顶栏：排版在模板页签旁、版本在导出之后，次要操作�
   assert.equal(header.includes('>存图<'), false, '存图不该再显示文字')
   assert.equal(header.includes('>复制<'), false, '复制不该再显示文字')
   assert.equal(header.includes('>版本<'), false, '版本不该再显示文字')
-  assert.ok(header.includes('导出 PDF'), '导出 PDF 是主操作，保留文字')
+  assert.match(header, /^\s+PDF\s*$/m, 'PDF 是主操作，按钮上只写「PDF」')
   assert.match(css, /\.icon-btn\s*\{/, '图标按钮样式要在 CSS 里')
 })
 

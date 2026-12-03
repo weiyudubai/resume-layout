@@ -1,6 +1,6 @@
 import type { SocialData } from './social'
 
-export type ThemeId = 'minimal' | 'business' | 'tech' | 'academic'
+export type ThemeId = 'business' | 'tech' | 'academic'
 
 export interface ResumeData extends SocialData {
   name: string
@@ -12,13 +12,13 @@ export interface ResumeData extends SocialData {
 }
 
 // 顺序即页签顺序（罗马数字序号跟着走）。「正式」是用户最常用的一套，放在第一个，保持原样。
-// 另外三套按用户给的两张 YC 风格参考重做，都保留照片、都用我们的深蓝 + 古金配色。
-// 页签名统一成两字（正式/简约/紧凑/学术），id 保持旧值以免旧版本存档找不到主题。
+// 另外两套按用户给的两张 YC 风格参考重做，都保留照片、都用我们的深蓝 + 古金配色。
+// 页签名统一成两字（正式/精炼/典雅）；id 保持旧值（business/tech/academic），旧存档恢复不丢样式。
+// 「简约」（原 minimal）已按用户要求删除，旧存档里是它的会在恢复时回退到「正式」。
 export const THEMES: { id: ThemeId; label: string }[] = [
   { id: 'business', label: '正式' },
-  { id: 'minimal', label: '简约' },
-  { id: 'tech', label: '紧凑' },
-  { id: 'academic', label: '学术' },
+  { id: 'tech', label: '精炼' },
+  { id: 'academic', label: '典雅' },
 ]
 
 export const DEFAULT_MARKDOWN = `## 个人简介

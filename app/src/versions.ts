@@ -28,8 +28,8 @@ export const BACKUP_KIND = 'resume-assistant-versions'
 export const BACKUP_FORMAT = 1
 /** 版本区可用体积预算；localStorage 约 5MB，留出余量给当前工作副本 */
 export const VERSIONS_BUDGET = 4 * 1024 * 1024
-/** 存档里主题缺失或不认识时的回退值（与 App 的 loadTheme 一致） */
-const FALLBACK_THEME: ThemeId = 'tech'
+/** 存档里主题缺失或不认识时（含已删除的「简约」minimal）回退到「正式」，与 App 的 loadTheme 一致 */
+const FALLBACK_THEME: ThemeId = 'business'
 
 /** 唯一但不依赖 crypto 的 id：时间戳 + 随机尾巴 */
 export function newVersionId(now = Date.now(), rand = Math.random()): string {
