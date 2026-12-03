@@ -160,9 +160,9 @@ export default function EditorPanel({
           <SectionLabel>基本信息</SectionLabel>
         </div>
 
-        {/* 照片 + 姓名 / 意向岗位：照片拉满整行高度，与右侧两条细线对齐 */}
+        {/* 照片 + 姓名 / 意向岗位 + 电话 / 邮箱：照片固定宽高比不再被拉窄，右侧两行字段填满同高 */}
         <div className="flex gap-3.5 items-stretch">
-          <div className="shrink-0 w-[66px]">
+          <div className="shrink-0 w-[78px]">
             <input
               ref={fileRef}
               type="file"
@@ -171,7 +171,7 @@ export default function EditorPanel({
               onChange={(e) => pickPhoto(e.target.files?.[0])}
             />
             {data.photo ? (
-              <div className="relative group/photo h-full">
+              <div className="relative group/photo h-full min-h-[92px]">
                 <img
                   src={data.photo}
                   alt="照片"
@@ -188,7 +188,7 @@ export default function EditorPanel({
             ) : (
               <button
                 onClick={() => fileRef.current?.click()}
-                className="w-full h-full min-h-[74px] border border-edge bg-shell-alt flex flex-col items-center justify-center gap-1 text-fg-2 hover:border-gold hover:text-gold transition-colors"
+                className="w-full h-full min-h-[92px] border border-edge bg-shell-alt flex flex-col items-center justify-center gap-1 text-fg-2 hover:border-gold hover:text-gold transition-colors"
                 title="上传照片"
               >
                 <span className="text-[15px] font-light leading-none">＋</span>
@@ -197,38 +197,42 @@ export default function EditorPanel({
             )}
           </div>
 
-          <div className="flex-1 min-w-0 space-y-2">
-            <Field label="姓名" value={data.name} onChange={(v) => onChange({ name: v })} />
-            <Field
-              label="意向岗位"
-              value={data.jobTitle}
-              onChange={(v) => onChange({ jobTitle: v })}
-            />
+          <div className="flex-1 min-w-0 flex flex-col gap-2">
+            {/* 姓名与意向岗位并排同一行，照片不再被两行字段拉成长条 */}
+            <div className="grid grid-cols-2 gap-x-3">
+              <Field label="姓名" value={data.name} onChange={(v) => onChange({ name: v })} />
+              <Field
+                label="意向岗位"
+                value={data.jobTitle}
+                onChange={(v) => onChange({ jobTitle: v })}
+              />
+            </div>
+            {/* 电话 / 邮箱：并排两列，邮箱分得更宽，长邮箱不会被裁掉 */}
+            <div className="grid grid-cols-[5fr_8fr] gap-x-3">
+              <Field
+                label={
+                  <>
+                    <PhoneIcon className="w-[11px] h-[11px] text-fg-2" />
+                    电话
+                  </>
+                }
+                value={data.phone}
+                title={data.phone || undefined}
+                onChange={(v) => onChange({ phone: v })}
+              />
+              <Field
+                label={
+                  <>
+                    <MailIcon className="w-[11px] h-[11px] text-fg-2" />
+                    邮箱
+                  </>
+                }
+                value={data.email}
+                title={data.email || undefined}
+                onChange={(v) => onChange({ email: v })}
+              />
+            </div>
           </div>
-        </div>
-
-        {/* 电话 / 邮箱：并排两列，邮箱分得更宽，长邮箱不会被裁掉 */}
-        <div className="mt-2.5 grid grid-cols-[5fr_8fr] gap-x-3">
-          <Field
-            label={
-              <>
-                <PhoneIcon className="w-[11px] h-[11px] text-fg-2" />
-                电话
-              </>
-            }
-            value={data.phone}
-            onChange={(v) => onChange({ phone: v })}
-          />
-          <Field
-            label={
-              <>
-                <MailIcon className="w-[11px] h-[11px] text-fg-2" />
-                邮箱
-              </>
-            }
-            value={data.email}
-            onChange={(v) => onChange({ email: v })}
-          />
         </div>
 
         {/* 社媒 */}
@@ -293,16 +297,6 @@ export default function EditorPanel({
             placeholder="https://www.xiaohongshu.com/user/profile/..."
             title={data.xiaohongshuUrl || undefined}
             onChange={(v) => onChange({ xiaohongshuUrl: v })}
-          />
-        </div>
-
-        {/* 一句话定位 */}
-        <div className="mt-2.5">
-          <Field
-            label="一句话定位"
-            value={data.tagline}
-            placeholder="用一句话概括职业定位，例如：5年全栈经验，专注性能优化"
-            onChange={(v) => onChange({ tagline: v })}
           />
         </div>
       </section>

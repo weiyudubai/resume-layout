@@ -149,15 +149,17 @@ check('默认数据的小红书主页保持为空', () => {
   assert.equal(DEFAULT_DATA.xiaohongshuUrl, '')
 })
 
-check('互联网风字段表给四个平台不同的短标签', () => {
+check('旧字段表给四个平台不同的短标签', () => {
   assert.equal(socialAbbr('wechat'), 'WX')
   assert.equal(socialAbbr('xiaohongshu'), 'RED')
   assert.equal(socialAbbr('github'), 'GH')
   assert.equal(socialAbbr('website'), 'WEB')
 })
 
-check('默认数据预填示例个人网站', () => {
-  assert.equal(DEFAULT_DATA.website, 'https://example.com/')
+check('默认数据社媒字段一律留空，不预填示例值', () => {
+  for (const key of ['wechat', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
+    assert.equal(DEFAULT_DATA[key], '', `${key} 不该预填示例值`)
+  }
 })
 
 console.log(`\n社媒校验通过：${passed} 项`)

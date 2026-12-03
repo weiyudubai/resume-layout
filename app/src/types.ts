@@ -7,18 +7,18 @@ export interface ResumeData extends SocialData {
   jobTitle: string
   phone: string
   email: string
-  tagline: string
   photo: string | null
   markdown: string
 }
 
-// 顺序即页签顺序（罗马数字序号跟着走）。商务正式是用户最常用的一套，放在第一个，保持原样。
+// 顺序即页签顺序（罗马数字序号跟着走）。「正式」是用户最常用的一套，放在第一个，保持原样。
 // 另外三套按用户给的两张 YC 风格参考重做，都保留照片、都用我们的深蓝 + 古金配色。
+// 页签名统一成两字（正式/简约/紧凑/学术），id 保持旧值以免旧版本存档找不到主题。
 export const THEMES: { id: ThemeId; label: string }[] = [
-  { id: 'business', label: '商务正式' },
-  { id: 'minimal', label: '清爽版' },
-  { id: 'tech', label: '密集版' },
-  { id: 'academic', label: '学术版' },
+  { id: 'business', label: '正式' },
+  { id: 'minimal', label: '简约' },
+  { id: 'tech', label: '紧凑' },
+  { id: 'academic', label: '学术' },
 ]
 
 export const DEFAULT_MARKDOWN = `## 个人简介
@@ -69,15 +69,13 @@ export const DEFAULT_DATA: ResumeData = {
   jobTitle: '高级前端工程师',
   phone: '138-0000-8888',
   email: 'zhangsan@example.com',
-  tagline: '5年全栈开发经验，专注前端性能优化与用户体验',
   photo: null,
-  // 社媒默认预填一组示例账号：老数据里没有这几个字段时，
-  // loadData() 用默认值补齐，不用每次重新输入
-  wechat: '示例公众号',
-  xiaohongshu: '示例小红书',
+  // 社媒一律默认留空：有账号的用户自己填，不预填示例值
+  // （老数据里本来就填了的用户不受影响，loadData 仍保留他们填过的值）
+  wechat: '',
+  xiaohongshu: '',
   xiaohongshuUrl: '',
-  github: 'example',
-  // 示例主页地址，同上：老数据里没有这个字段时自动补齐
-  website: 'https://example.com/',
+  github: '',
+  website: '',
   markdown: DEFAULT_MARKDOWN,
 }

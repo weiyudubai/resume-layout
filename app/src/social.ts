@@ -72,7 +72,7 @@ export function xiaohongshuHref(input: string | undefined): string | undefined {
   return `https://${v}`
 }
 
-/** 互联网风字段表用的短标签 */
+/** 旧字段表用的短标签 */
 export function socialAbbr(kind: SocialKind): string {
   switch (kind) {
     case 'wechat':

@@ -34,6 +34,8 @@ const header = read('src/components/Header.tsx')
 const panel = read('src/components/LayoutPanel.tsx')
 const app = read('src/App.tsx')
 const css = read('src/index.css')
+const editor = read('src/components/EditorPanel.tsx')
+const types = read('src/types.ts')
 
 let passed = 0
 const check = (name, fn) => {
@@ -159,13 +161,13 @@ check('themes.ts：四套主题的字号/行距/页边距都走 calc(var(--fs|--
 
 check('themes.ts：默认基准值与当前四套模板一致（calc 里都带着 var）', () => {
   // calc 里必须带着基准值，默认 var=1 才等于当前模板；三套新模板按 YC 参考做了紧凑化
-  assert.match(themes, /calc\(11\.5px\*var\(--fs,1\)\)/) // 清爽版 li/p
-  assert.match(themes, /calc\(13\.5px\*var\(--fs,1\)\)/) // 商务正式 li/p
-  assert.match(themes, /calc\(10\.5px\*var\(--fs,1\)\)/) // 密集版 li/p
-  assert.match(themes, /calc\(1\.55\*var\(--lh,1\)\)/) // 清爽版 leading
-  assert.match(themes, /calc\(1\.5\*var\(--lh,1\)\)/) // 密集版 leading
+  assert.match(themes, /calc\(11\.5px\*var\(--fs,1\)\)/) // 简约 li/p
+  assert.match(themes, /calc\(13\.5px\*var\(--fs,1\)\)/) // 正式 li/p
+  assert.match(themes, /calc\(10\.5px\*var\(--fs,1\)\)/) // 紧凑 li/p
+  assert.match(themes, /calc\(1\.55\*var\(--lh,1\)\)/) // 简约 leading
+  assert.match(themes, /calc\(1\.5\*var\(--lh,1\)\)/) // 紧凑 leading
   assert.match(themes, /calc\(40px\*var\(--pad,1\)\)/) // 商务 / 清爽 / 学术 p-10
-  assert.match(themes, /calc\(36px\*var\(--pad,1\)\)/) // 密集版 p-9
+  assert.match(themes, /calc\(36px\*var\(--pad,1\)\)/) // 紧凑 p-9
 })
 
 check('themes.ts：二级标题明显大于正文与三级标题（用户要求跟正文拉开）', () => {
@@ -232,6 +234,17 @@ check('index.css：三套字体组合的 data-font 覆盖规则在', () => {
   assert.match(css, /PingFang SC/)
   assert.match(css, /Songti SC/)
   assert.match(css, /KaiTi/)
+})
+
+check('编辑栏基本信息：照片放宽、姓名与意向同行、一句话定位移除、社媒默认留空', () => {
+  assert.match(editor, /w-\[78px\]/, '照片宽度应放宽到 78px，不再用 66px 细条')
+  assert.equal(editor.includes('w-[66px]'), false, '不该再用 66px 的窄照片')
+  assert.match(editor, /grid-cols-2 gap-x-3[\s\S]{0,240}意向岗位/, '姓名与意向岗位应并排在同一行')
+  assert.equal(editor.includes('一句话定位'), false, '一句话定位字段应从编辑栏移除')
+  assert.equal(editor.includes('data.tagline'), false, '编辑栏不该再读写 tagline')
+  for (const key of ['wechat', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
+    assert.match(types, new RegExp(`${key}: '',`), `${key} 默认该留空`)
+  }
 })
 
 console.log(`\n${passed} 项通过`)

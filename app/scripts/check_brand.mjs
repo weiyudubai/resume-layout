@@ -128,7 +128,7 @@ check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
   const mails = (preview.match(/<ContactItem icon="mail"[^>]*>/g) || []).length
   assert.equal(phones, 4, `电话图标出现 ${phones} 次，四套主题应各一次`)
   assert.equal(mails, 4, `邮箱图标出现 ${mails} 次，四套主题应各一次`)
-  // 密集版已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
+  // 紧凑已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
   assert.ok(!/k: 'TEL'/.test(preview), '旧字段表 TEL 残留')
   assert.ok(!/k: 'MAIL'/.test(preview), '旧字段表 MAIL 残留')
 })

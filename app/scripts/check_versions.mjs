@@ -42,7 +42,6 @@ const resume = (over = {}) => ({
   jobTitle: '高级前端工程师',
   phone: '138-0000-8888',
   email: 'zhangsan@example.com',
-  tagline: '定位',
   photo: null,
   wechat: '示例账号',
   xiaohongshu: '示例账号',
