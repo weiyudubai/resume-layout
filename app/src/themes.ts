@@ -27,7 +27,7 @@ export interface MdTheme {
 export const MD_THEMES: Record<ThemeId, MdTheme> = {
   // 简约：参考 Terry Chen 那张——衬线姓名 + 深蓝小标题 + 古金短线，正文按一页纸密度排。
   minimal: {
-    paper: 'p-[calc(40px*var(--pad,1))] font-serif text-ink [&_strong]:text-biz-navy',
+    paper: 'p-[calc(40px*var(--pad,1))] serif-digits text-ink [&_strong]:text-biz-navy',
     h2: 'mt-4 mb-2 font-mono text-[calc(13px*var(--fs,1))] uppercase tracking-[0.18em] text-biz-navy flex items-center gap-2 before:content-[""] before:w-6 before:h-px before:bg-gold-ink before:shrink-0',
     h3: 'text-[calc(12.5px*var(--fs,1))] font-bold text-ink mt-2.5 mb-0.5',
     dateSpan: 'font-mono text-[calc(10px*var(--fs,1))] tracking-[0.04em] italic text-ink-2 block mb-0.5',

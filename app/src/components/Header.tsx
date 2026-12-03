@@ -95,17 +95,14 @@ export default function Header({
             </button>
           )
         })}
-      </nav>
-
-      <div className="flex-1" />
-
-      <div className="flex items-center gap-2.5">
-        {/* 排版微调开关：点开在顶栏下方展开一整行工具条，不遮挡纸面 */}
+        {/* 排版微调：作为低调的第 5 项放在模板旁；点开在顶栏下方展开一行工具条 */}
         <button
           onClick={onToggleLayout}
           aria-expanded={layoutOpen}
           title="排版微调：字号、行距、照片、页边距、字体"
-          className={`btn ${layoutOpen || !layoutDefaulted ? 'text-gold border-gold/60' : ''}`}
+          className={`flex items-center gap-1.5 font-mono text-[12px] tracking-[0.08em] transition-colors ${
+            layoutOpen || !layoutDefaulted ? 'text-gold' : 'text-fg-3 hover:text-fg-2'
+          }`}
         >
           <Glyph icon={SlidersHorizontal} />
           排版
@@ -113,29 +110,35 @@ export default function Header({
             <span className="w-1.5 h-1.5 bg-gold rounded-full" aria-label="已调整" />
           )}
         </button>
+      </nav>
 
-        {/* 版本存档：按「岗位 × 公司」留多份，随时翻回来接着改 */}
-        <button
-          onClick={onOpenVersions}
-          title="查看历史版本、导出备份"
-          className={`btn ${versionCount ? 'text-gold border-gold/60' : ''}`}
-        >
-          <Glyph icon={Archive} />
-          版本
-          <span className="font-mono text-[11px] opacity-75">{versionCount}</span>
-        </button>
-        <button onClick={onDownloadImage} title="下载为图片" className="btn">
+      <div className="flex-1" />
+
+      <div className="flex items-center gap-2.5">
+        {/* 次要操作只留图标，悬停/无障碍读出功能名，省下顶栏文字空间 */}
+        <button onClick={onDownloadImage} title="下载为图片" aria-label="存图" className="icon-btn">
           <Glyph icon={ImageDown} />
-          存图
         </button>
-        <button onClick={onCopyImage} title="复制图片到剪贴板" className="btn">
+        <button onClick={onCopyImage} title="复制图片到剪贴板" aria-label="复制图片" className="icon-btn">
           <Glyph icon={Copy} />
-          复制
         </button>
+        {/* 导出 PDF 是主操作，保留文字 */}
         <button onClick={onExportPdf} title="导出 PDF（浏览器打印，可选「存储为 PDF」）" className="btn btn-solid">
           <Glyph icon={FileDown} />
           导出 PDF
           <span className="font-mono text-[11px] opacity-75">{pages} 页</span>
+        </button>
+        {/* 版本管理放到导出之后；有存档时点一个金点，不再显示数字 */}
+        <button
+          onClick={onOpenVersions}
+          title={`简历版本管理（${versionCount} 份）`}
+          aria-label="简历版本管理"
+          className={`icon-btn relative ${versionCount ? 'text-gold' : ''}`}
+        >
+          <Glyph icon={Archive} />
+          {versionCount > 0 && (
+            <span className="absolute top-1.5 right-1.5 w-1 h-1 bg-gold rounded-full" aria-hidden />
+          )}
         </button>
 
         {/* 外壳切换：太阳 = 暖米，月亮 = 深海军蓝。纸面不受影响，始终白纸黑字 */}

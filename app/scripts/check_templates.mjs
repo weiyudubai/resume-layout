@@ -58,17 +58,18 @@ check('正式章节标题间距收紧，旧的大间距没有残留', () => {
   assert.ok(!themes.includes('mt-8 mb-4 pb-2.5 border-b border-rule-strong'))
 })
 
-check('简约（原极简）：姓名在左、联系方式竖排在右、保留照片', () => {
+check('简约（原极简）：姓名在左、联系方式竖排在右、保留照片、数字字形正常', () => {
   assert.match(preview, /theme === 'minimal'[\s\S]*?flex flex-col items-end gap-0\.5/)
   assert.ok(preview.includes('w-[calc(68px*var(--photo,1))] h-[calc(86px*var(--photo,1))]'))
-  assert.ok(themes.includes('p-[calc(40px*var(--pad,1))] font-serif text-ink [&_strong]:text-biz-navy'))
-  assert.ok(!themes.includes('p-[calc(48px*var(--pad,1))] font-serif text-ink'), '旧的极简正文边距还在')
+  assert.ok(themeBlock(themes, 'minimal').includes('p-[calc(40px*var(--pad,1))] serif-digits text-ink'), '简约纸张要用 serif-digits，把歪斜的衬线数字切成正常字形')
+  assert.ok(!themeBlock(themes, 'minimal').includes('font-serif text-ink'), '简约纸张还在用纯衬线字体，数字会歪斜')
   assert.ok(preview.includes('font-serif text-[calc(48px*var(--fs,1))] leading-[calc(1.1*var(--lh,1))]'), '简约姓名要放大到 48px，接近参考图的分量')
 })
 
 check('紧凑（原互联网）：居中姓名 + 放大带下横线的模块标题 + 暖米色职位条 + 照片', () => {
   assert.match(preview, /theme === 'tech'[\s\S]*?flex items-center justify-between gap-4[\s\S]*?text-center min-w-0/)
-  assert.ok(preview.includes('w-[calc(88px*var(--photo,1))] h-[calc(88px*var(--photo,1))]'))
+  assert.ok(preview.includes('w-[calc(88px*var(--photo,1))] h-auto object-contain'), '紧凑照片要按原比例显示，不再强制裁成正方形')
+  assert.ok(!preview.includes('w-[calc(88px*var(--photo,1))] h-[calc(88px*var(--photo,1))]'), '旧的方形裁切还在')
   const tech = themeBlock(themes, 'tech')
   assert.ok(tech.includes('mt-4 mb-2 pb-1.5 border-b border-rule-strong'), '模块标题字号变大后要带下横线分隔')
   assert.ok(tech.includes('text-[calc(14px*var(--fs,1))]'), '模块标题字号应放大到 14px')

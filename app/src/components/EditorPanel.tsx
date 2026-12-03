@@ -6,7 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { X } from 'lucide-react'
+import { Save, X } from 'lucide-react'
 import type { ResumeData } from '../types'
 import { WeChatIcon, XiaohongshuIcon, GithubIcon, WebsiteIcon, PhoneIcon, MailIcon } from './BrandIcons'
 import { loadJSON, saveJSON } from '../storage'
@@ -319,21 +319,25 @@ export default function EditorPanel({
         <span className="w-full h-px bg-edge group-hover/divider:bg-gold group-focus-visible/divider:bg-gold transition-colors" />
       </div>
 
-      {/* 经历与详情 */}
+      {/* 经历与详情：字数跟在栏目标题后，不再单独占一行；保存只留图标 */}
       <div className="px-5 pt-3.5 pb-2.5 border-b border-edge shrink-0">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
             <SectionLabel>经历与详情</SectionLabel>
           </div>
+          <span className="font-mono text-[10px] text-fg-3 whitespace-nowrap shrink-0">
+            {wordCount} 字
+          </span>
           <button
             onClick={onSave}
-            className="font-mono text-[11px] tracking-[0.08em] text-gold underline decoration-gold underline-offset-[3px] hover:text-fg hover:decoration-fg transition-colors"
+            title={saved ? '已保存' : '保存当前内容'}
+            aria-label={saved ? '已保存' : '保存'}
+            className={`w-7 h-7 inline-flex items-center justify-center shrink-0 transition-colors ${
+              saved ? 'text-gold' : 'text-fg-3 hover:text-gold'
+            }`}
           >
-            {saved ? '已保存' : '保存'}
+            <Save size={14} strokeWidth={1.6} aria-hidden />
           </button>
-        </div>
-        <div className="mt-1.5 font-mono text-[10.5px] text-fg-3">
-          <b className="font-medium text-fg">{wordCount}</b> 字
         </div>
       </div>
 

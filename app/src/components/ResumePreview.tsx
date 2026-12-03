@@ -212,7 +212,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
             <img
               src={photo}
               alt="照片"
-              className="w-[calc(88px*var(--photo,1))] h-[calc(88px*var(--photo,1))] object-cover border border-rule-strong shrink-0"
+              className="w-[calc(88px*var(--photo,1))] h-auto object-contain border border-rule-strong shrink-0"
             />
           )}
         </div>

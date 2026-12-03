@@ -96,6 +96,13 @@ body {
   .btn-solid:hover {
     @apply text-shell border-gold opacity-90;
   }
+  /* 图标按钮：顶栏次要操作只留图标，靠 title/aria-label 说明功能 */
+  .icon-btn {
+    @apply h-9 w-9 inline-flex items-center justify-center text-fg-2 transition-colors;
+  }
+  .icon-btn:hover {
+    @apply text-gold;
+  }
 
   /* 下划线输入：表单看起来像一张待填的表，而不是 SaaS 卡片 */
   .line-input {

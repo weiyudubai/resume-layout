@@ -247,4 +247,32 @@ check('编辑栏基本信息：照片放宽、姓名与意向同行、一句话�
   }
 })
 
+check('顶栏：排版在模板页签旁、版本在导出之后，次要操作只留图标', () => {
+  const navEnd = header.indexOf('</nav>')
+  const layoutAt = header.indexOf('onClick={onToggleLayout}')
+  assert.ok(layoutAt >= 0 && layoutAt < navEnd, '排版开关应放在模板页签这一组里')
+
+  const versionAt = header.indexOf('onClick={onOpenVersions}')
+  const exportAt = header.indexOf('onClick={onExportPdf}')
+  assert.ok(versionAt > exportAt, '版本按钮应放在导出 PDF 之后')
+
+  for (const label of ['存图', '复制图片', '简历版本管理']) {
+    assert.ok(header.includes(`aria-label="${label}"`), `缺少 ${label} 的 aria-label`)
+    assert.ok(header.includes(`title="`), `图标按钮应有 title 提示`)
+  }
+  assert.equal(header.includes('>存图<'), false, '存图不该再显示文字')
+  assert.equal(header.includes('>复制<'), false, '复制不该再显示文字')
+  assert.equal(header.includes('>版本<'), false, '版本不该再显示文字')
+  assert.ok(header.includes('导出 PDF'), '导出 PDF 是主操作，保留文字')
+  assert.match(css, /\.icon-btn\s*\{/, '图标按钮样式要在 CSS 里')
+})
+
+check('编辑栏：字数角标跟在栏目标题后、保存改成图标', () => {
+  assert.match(editor, /\{wordCount\} 字/, '字数仍要显示')
+  assert.equal(/mt-1\.5 font-mono[^>]*>[\s\S]{0,120}\{wordCount\}/.test(editor), false, '字数不该再独占一行')
+  assert.match(editor, /<Save\b/, '保存按钮应用图标')
+  assert.match(editor, /title=\{saved \? '已保存' : '保存当前内容'\}/, '保存状态靠 title 提示')
+  assert.equal(/>\s*\{saved \? '已保存' : '保存'\}\s*<\/button>/.test(editor), false, '保存不该再用文字')
+})
+
 console.log(`\n${passed} 项通过`)
