@@ -13,6 +13,8 @@ export interface MdTheme {
   th: string
   td: string
   hr: string
+  /** 个人简介段落底纹：只垫在「个人简介」这一节的正文下，其它模块素净 */
+  summary?: string
   /** 创意设计主题：h2 标题下方的高亮笔刷 */
   h2Highlight?: boolean
   /** 分节是否带中文序号（早期学术主题用，现在四套都不启用） */
@@ -58,11 +60,12 @@ export const MD_THEMES: Record<ThemeId, MdTheme> = {
   tech: {
     paper: 'p-[calc(36px*var(--pad,1))] font-sans text-ink [&_strong]:text-biz-navy',
     h2: 'mt-3 mb-1.5 font-mono text-[calc(12px*var(--fs,1))] font-bold uppercase tracking-[0.14em] text-biz-navy flex items-center gap-2 before:content-[""] before:w-4 before:h-px before:bg-gold-ink before:shrink-0',
-    h3: 'text-[calc(11.5px*var(--fs,1))] font-bold text-ink bg-[#f7f4ec] px-2 py-1 mt-2 mb-0.5',
+    h3: 'text-[calc(11.5px*var(--fs,1))] font-bold text-ink mt-2 mb-0.5',
     dateSpan: 'font-mono text-[calc(9.5px*var(--fs,1))] tracking-[0.04em] text-ink-2 text-right block -mt-0.5 mb-0.5',
     ul: 'list-none space-y-0 mb-1.5',
     li: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] relative pl-3.5 before:content-["➢"] before:absolute before:left-0 before:text-[calc(8px*var(--fs,1))] before:text-biz-navy',
     p: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] mb-1 text-justify',
+    summary: 'text-[calc(10.5px*var(--fs,1))] leading-[calc(1.5*var(--lh,1))] text-[#3a4050] mb-1 text-justify bg-[#f7f4ec] px-2 py-1.5 border-l-2 border-gold-ink',
     table: 'w-full text-[calc(10px*var(--fs,1))] border-collapse mb-2',
     th: 'border-b border-ink/70 px-1.5 py-1 font-mono font-bold text-left text-ink',
     td: 'border-b border-rule px-1.5 py-1 text-[#3a4050]',
