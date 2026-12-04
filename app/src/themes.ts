@@ -28,7 +28,9 @@ export const MD_THEMES: Record<ThemeId, MdTheme> = {
   // 正式：深海军蓝页眉 + 古金短线，像一份战略咨询报告的章节页
   business: {
     paper: 'p-[calc(40px*var(--pad,1))] serif-digits text-ink leading-[calc(1.375*var(--lh,1))]',
-    h2: 'mt-5 mb-3 pb-2 border-b border-rule-strong font-mono text-[calc(16px*var(--fs,1))] font-medium uppercase tracking-[0.18em] text-biz-navy flex items-center gap-3 before:content-[""] before:w-9 before:h-px before:bg-gold-ink before:shrink-0',
+    // 标题前的短横用 border 而非 background：浏览器打印对话框默认不勾「背景图形」，
+    // 伪元素的 background 会被丢（打印成白色），而 border 一定保留（通栏分隔线同理）。
+    h2: 'mt-5 mb-3 pb-2 border-b border-rule-strong font-mono text-[calc(16px*var(--fs,1))] font-medium uppercase tracking-[0.18em] text-biz-navy flex items-center gap-3 before:content-[""] before:w-9 before:border-t before:border-gold-ink before:shrink-0',
     h3: 'text-[calc(14.5px*var(--fs,1))] font-bold text-ink mt-4',
     dateSpan: 'text-[calc(13px*var(--fs,1))] text-ink-2 mb-1 block italic',
     ul: 'list-disc ml-5 space-y-1 mb-3 marker:text-gold-ink',

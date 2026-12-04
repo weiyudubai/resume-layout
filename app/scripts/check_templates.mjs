@@ -66,6 +66,12 @@ check('正式章节标题间距收紧，旧的大间距没有残留', () => {
   assert.ok(!themes.includes('mt-8 mb-4 pb-2.5 border-b border-rule-strong'))
 })
 
+check('正式章节前的金色短横用 border 而非 background（打印不丢）', () => {
+  const biz = themeBlock(themes, 'business')
+  assert.ok(biz.includes('before:w-9 before:border-t before:border-gold-ink'), '短横应是 border 边框，打印才不会被省墨模式吃掉')
+  assert.ok(!/before:w-9 before:h-px before:bg-gold-ink/.test(biz), '短的伪元素背景色横杠还在，打印会变白')
+})
+
 check('精炼（原互联网）：居中姓名 + 放大带下横线的模块标题 + 暖米色职位条 + 照片原比例', () => {
   assert.match(preview, /theme === 'tech'[\s\S]*?flex items-center justify-between gap-4[\s\S]*?text-center min-w-0/)
   assert.ok(preview.includes('w-[calc(88px*var(--photo,1))] h-auto object-contain'), '紧凑照片要按原比例显示，不再强制裁成正方形')
