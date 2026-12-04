@@ -53,4 +53,32 @@ check('PDF 导出仍然走浏览器打印（没被引擎替换）', () => {
   assert.match(app, /window\.print\(\)/)
 })
 
+// 打印时纸面背景色必须保留，否则模块标题前的金色短线会被印成白色（屏幕上却看得到）
+const exactBg = /print-color-adjust:\s*exact/
+
+check('@media print 打开 print-color-adjust: exact（含 -webkit- 前缀）', () => {
+  const block = css.match(/@media print\s*\{([\s\S]*?)\n\}/)
+  assert.ok(block, 'index.css 缺 @media print 块')
+  assert.match(block[1], /-webkit-print-color-adjust:\s*exact/)
+  assert.match(block[1], exactBg)
+})
+
+// 打印时给纸面链接补常驻下划线，让 HR 看出个人网站等可点开
+const linkUnderline = /a\[href\][^{}]*\{[^{}]*text-decoration:\s*underline/
+
+check('@media print 给纸面 a[href] 加常驻下划线', () => {
+  const block = css.match(/@media print\s*\{([\s\S]*?)\n\}/)
+  assert.match(block[1], linkUnderline, '打印样式里没给链接加下划线')
+})
+
+check('单文件版也带上背景色与链接下划线两条打印规则', () => {
+  assert.match(standalone, exactBg, '简历排版助手.html 缺 print-color-adjust，需重新 inline_build.py')
+  assert.match(standalone, linkUnderline, '简历排版助手.html 缺链接下划线，需重新 inline_build.py')
+})
+
+check('社媒链接仍由 <a href> 渲染（打印时才会生成可点注释）', () => {
+  const preview = read('src/components/ResumePreview.tsx')
+  assert.match(preview, /<a href=\{entry\.href\}/)
+})
+
 console.log(`\n打印导出 ${passed} 项全部通过`)

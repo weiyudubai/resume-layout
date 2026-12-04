@@ -290,6 +290,20 @@ body {
     min-height: auto;
     /* 打印时去掉底部留白，避免多出一页近乎空白的纸 */
     padding-bottom: 0 !important;
+    /* 浏览器打印默认丢背景色：模块标题前的金色短线、表格表头底纹都是 background，
+       不打开 exact 会被印成白色（屏幕上却看得到）。让纸面样式所见即所得。 */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 个人网站 / GitHub 等链接在屏幕上靠图标与 hover 下划线提示，打印后没有 hover，
+     补一条常驻下划线，让 HR 一眼看出这里可以点开。链接注释本身由 <a href> 生成，
+     浏览器打印会保留，无需额外处理。
+     注意：文字包在 inline-flex 里的内层 span 中，text-decoration 不会跨 flex 边界传播，
+     所以下划线要落在内层文字 span 上，只写在 a 上不会显示。 */
+  #resume-preview a[href] > span > span {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* 标题不孤立在页尾：与后文保持同页 */
