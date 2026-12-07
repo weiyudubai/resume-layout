@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 社媒字段校验：GitHub / 小红书主页 / 个人网站输入归一化、条目过滤与排序。
+ * 社媒字段校验：GitHub / 小红书主页 / AI作品集输入归一化、条目过滤与排序。
  * 跑法：cd app && npm test（Node 24 原生跑 .ts，不需要编译）
  */
 import assert from 'node:assert/strict'
@@ -93,7 +93,7 @@ check('单项为空时只输出填了的社媒', () => {
   assert.equal(entries[0].text, '示例账号')
 })
 
-check('个人网站去掉协议、www 和末尾斜杠', () => {
+check('AI作品集去掉协议、www 和末尾斜杠', () => {
   assert.equal(websiteDomain('https://example.com/'), 'example.com')
   assert.equal(websiteDomain('http://www.example.com/'), 'example.com')
   assert.equal(websiteDomain('  example.com  '), 'example.com')
@@ -101,13 +101,13 @@ check('个人网站去掉协议、www 和末尾斜杠', () => {
   assert.equal(websiteDomain('   '), '')
 })
 
-check('个人网站链接没写协议就补 https://', () => {
+check('AI作品集链接没写协议就补 https://', () => {
   assert.equal(websiteHref('https://example.com/'), 'https://example.com/')
   assert.equal(websiteHref('example.com'), 'https://example.com')
   assert.equal(websiteHref(''), undefined)
 })
 
-check('个人网站空值不产生条目，填了就排在最后且带链接', () => {
+check('AI作品集空值不产生条目，填了就排在最后且带链接', () => {
   const base = { wechat: '示例账号', xiaohongshu: '示例账号', github: 'example' }
   assert.equal(socialEntries({ ...base, website: '' }).length, 3)
   const entries = socialEntries({ ...base, website: 'https://example.com/' })
@@ -116,7 +116,7 @@ check('个人网站空值不产生条目，填了就排在最后且带链接', (
     ['wechat', 'xiaohongshu', 'github', 'website'],
   )
   const web = entries[3]
-  assert.equal(web.label, '个人网站')
+  assert.equal(web.label, 'AI作品集')
   assert.equal(web.text, 'example.com')
   assert.equal(web.handle, 'example.com')
   assert.equal(web.href, 'https://example.com/')

@@ -20,7 +20,7 @@ interface Props {
  */
 type SocialVariant = 'legacy' | 'tagged' | 'bare'
 
-/** 一条社媒：logo + 文案。有主页的输出 <a>（GitHub / 小红书 / 个人网站），浏览器打印 PDF 时通常会保留成可点链接 */
+/** 一条社媒：logo + 文案。有主页的输出 <a>（GitHub / 小红书 / AI作品集），浏览器打印 PDF 时通常会保留成可点链接 */
 function SocialItem({ entry, variant = 'legacy' }: { entry: SocialEntry; variant?: SocialVariant }) {
   // 三个 logo 视觉重量对齐：微信气泡本身宽、占面积大，压一点高度；红方块与猫头鹰同尺寸
   const icon =

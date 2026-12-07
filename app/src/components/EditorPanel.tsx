@@ -278,7 +278,7 @@ export default function EditorPanel({
             label={
               <>
                 <WebsiteIcon className="w-[11px] h-[11px] text-fg-2" />
-                个人网站
+                AI作品集
               </>
             }
             value={data.website}

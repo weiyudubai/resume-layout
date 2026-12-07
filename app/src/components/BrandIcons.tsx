@@ -45,7 +45,7 @@ export function XiaohongshuIcon({ className }: IconProps) {
   )
 }
 
-/** 个人网站：地球轮廓，线条和字号走同一套 currentColor，纸面打印也清楚 */
+/** AI作品集：地球轮廓，线条和字号走同一套 currentColor，纸面打印也清楚 */
 export function WebsiteIcon({ className }: IconProps) {
   return (
     <svg

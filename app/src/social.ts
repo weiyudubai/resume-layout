@@ -1,4 +1,4 @@
-/** 社媒字段：公众号 / 小红书 / GitHub / 个人网站，空值不展示 */
+/** 社媒字段：公众号 / 小红书 / GitHub / AI作品集，空值不展示 */
 export interface SocialData {
   /** 公众号名称 */
   wechat: string
@@ -8,7 +8,7 @@ export interface SocialData {
   xiaohongshuUrl: string
   /** GitHub 用户名或主页链接，展示时统一成 github.com/<用户名> */
   github: string
-  /** 个人网站主页地址，纸面上去掉协议只显示域名 */
+  /** AI作品集主页地址，纸面上去掉协议只显示域名 */
   website: string
 }
 
@@ -22,7 +22,7 @@ export interface SocialEntry {
   text: string
   /** 账号本体（GitHub 是用户名），精炼/典雅的 bare 版式用这个 */
   handle: string
-  /** 可点击链接（GitHub / 小红书主页 / 个人网站有） */
+  /** 可点击链接（GitHub / 小红书主页 / AI作品集有） */
   href?: string
 }
 
@@ -46,7 +46,7 @@ export function githubHandle(input: string): string {
 }
 
 /**
- * 个人网站：纸面上只显示域名，不拖着 https:// 和末尾斜杠。
+ * AI作品集：纸面上只显示域名，不拖着 https:// 和末尾斜杠。
  * https://example.com/ → example.com
  */
 export function websiteDomain(input: string): string {
@@ -56,7 +56,7 @@ export function websiteDomain(input: string): string {
   return v.replace(/\/+$/, '')
 }
 
-/** 个人网站的可点链接：没写协议就补 https://，空值不产生链接 */
+/** AI作品集的可点链接：没写协议就补 https://，空值不产生链接 */
 export function websiteHref(input: string): string | undefined {
   const v = cleanHandle(input)
   if (!v) return undefined
@@ -118,7 +118,7 @@ export function socialEntries(data: SocialData): SocialEntry[] {
   if (website) {
     entries.push({
       kind: 'website',
-      label: '个人网站',
+      label: 'AI作品集',
       text: website,
       handle: website,
       href: websiteHref(data.website),
