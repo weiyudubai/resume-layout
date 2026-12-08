@@ -63,7 +63,7 @@ check('@media print 打开 print-color-adjust: exact（含 -webkit- 前缀）', 
   assert.match(block[1], exactBg)
 })
 
-// 打印时给纸面链接补常驻下划线，让 HR 看出 AI作品集等可点开
+// 打印时给纸面链接补常驻下划线，让 HR 看出 作品集等可点开
 const linkUnderline = /a\[href\][^{}]*\{[^{}]*text-decoration:\s*underline/
 
 check('@media print 给纸面 a[href] 加常驻下划线', () => {

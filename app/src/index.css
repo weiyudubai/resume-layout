@@ -296,7 +296,7 @@ body {
     print-color-adjust: exact;
   }
 
-  /* AI作品集 / GitHub 等链接在屏幕上靠图标与 hover 下划线提示，打印后没有 hover，
+  /* 作品集 / GitHub 等链接在屏幕上靠图标与 hover 下划线提示，打印后没有 hover，
      补一条常驻下划线，让 HR 一眼看出这里可以点开。链接注释本身由 <a href> 生成，
      浏览器打印会保留，无需额外处理。
      注意：文字包在 inline-flex 里的内层 span 中，text-decoration 不会跨 flex 边界传播，
