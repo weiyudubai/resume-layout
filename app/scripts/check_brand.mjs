@@ -115,9 +115,11 @@ check('电话 / 邮箱图标是细线矢量，跟地球图标同一套描边', (
   assert.match(phone, /fill="none"/)
 })
 
-check('左栏电话 / 邮箱字段标签带上了图标', () => {
+check('左栏电话 / 微信号 / 邮箱字段标签带上了图标', () => {
   assert.match(editorPanel, /<PhoneIcon[^>]*\/>[\s\S]{0,40}电话/)
+  assert.match(editorPanel, /<WeChatIcon[^>]*\/>[\s\S]{0,40}微信号/)
   assert.match(editorPanel, /<MailIcon[^>]*\/>[\s\S]{0,40}邮箱/)
+  assert.match(editorPanel, /grid-cols-\[5fr_6fr_8fr\]/, '电话 / 微信号 / 邮箱应并排三列')
 })
 
 check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
@@ -127,8 +129,11 @@ check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
   assert.ok(uses >= 6, `ContactItem 出现 ${uses} 次，三套主题的电话邮箱应都覆盖到`)
   const phones = (preview.match(/<ContactItem icon="phone"[^>]*>/g) || []).length
   const mails = (preview.match(/<ContactItem icon="mail"[^>]*>/g) || []).length
+  const wechats = (preview.match(/<ContactItem icon="wechat"[^>]*>/g) || []).length
   assert.equal(phones, 3, `电话图标出现 ${phones} 次，三套主题应各一次`)
   assert.equal(mails, 3, `邮箱图标出现 ${mails} 次，三套主题应各一次`)
+  assert.equal(wechats, 3, `微信号图标出现 ${wechats} 次，三套主题应各一次`)
+  assert.ok(/icon === 'wechat'[\s\S]{0,200}WeChatIcon/.test(preview), 'ContactItem 的微信号分支要用微信图标')
   // 精炼已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
   assert.ok(!/k: 'TEL'/.test(preview), '旧字段表 TEL 残留')
   assert.ok(!/k: 'MAIL'/.test(preview), '旧字段表 MAIL 残留')

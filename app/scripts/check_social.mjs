@@ -157,7 +157,7 @@ check('旧字段表给四个平台不同的短标签', () => {
 })
 
 check('默认数据社媒字段一律留空，不预填示例值', () => {
-  for (const key of ['wechat', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
+  for (const key of ['wechat', 'wechatId', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
     assert.equal(DEFAULT_DATA[key], '', `${key} 不该预填示例值`)
   }
 })

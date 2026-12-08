@@ -44,6 +44,7 @@ const resume = (over = {}) => ({
   email: 'zhangsan@example.com',
   photo: null,
   wechat: '示例账号',
+  wechatId: 'wxid_example',
   xiaohongshu: '示例账号',
   github: 'example',
   markdown: '## 个人简介\n你好',
@@ -195,6 +196,7 @@ check('parseVersions：缺字段的旧存档用默认值补齐', () => {
   const [v] = parseVersions(raw)
   assert.equal(v.data.name, '张三')
   assert.equal(v.data.email, 'zhangsan@example.com')
+  assert.equal(v.data.wechatId, '', '旧存档缺微信号时用默认空值补齐')
   assert.equal(v.data.markdown, '## 只剩正文')
   assert.equal(v.name, '未命名')
   assert.equal(v.theme, 'business', '主题不认识时回退到正式')

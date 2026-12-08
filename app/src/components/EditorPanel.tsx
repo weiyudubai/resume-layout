@@ -207,8 +207,8 @@ export default function EditorPanel({
                 onChange={(v) => onChange({ jobTitle: v })}
               />
             </div>
-            {/* 电话 / 邮箱：并排两列，邮箱分得更宽，长邮箱不会被裁掉 */}
-            <div className="grid grid-cols-[5fr_8fr] gap-x-3">
+            {/* 电话 / 微信号 / 邮箱：并排三列，微信号紧跟电话，邮箱分得更宽不会被裁掉 */}
+            <div className="grid grid-cols-[5fr_6fr_8fr] gap-x-3">
               <Field
                 label={
                   <>
@@ -219,6 +219,18 @@ export default function EditorPanel({
                 value={data.phone}
                 title={data.phone || undefined}
                 onChange={(v) => onChange({ phone: v })}
+              />
+              <Field
+                label={
+                  <>
+                    <WeChatIcon className="w-[11px] h-[10px] text-[#07C160]" />
+                    微信号
+                  </>
+                }
+                value={data.wechatId}
+                placeholder="微信号"
+                title={data.wechatId || undefined}
+                onChange={(v) => onChange({ wechatId: v })}
               />
               <Field
                 label={

@@ -89,18 +89,27 @@ function SocialRow({
 }
 
 /**
- * 电话 / 邮箱：图标 + 文本，三套主题共用。
+ * 电话 / 邮箱 / 微信号：图标 + 文本，三套主题共用。
  * 细线描边跟社媒的地球图标同一套，缩小到 0.9em 也不抢正文；纸面是矢量，打印不会糊。
+ * 微信走品牌绿（和下方社媒的公众号图标一致），HR 一眼能看到可以加好友。
  */
 function ContactItem({
   icon,
   children,
   textClassName = '',
 }: {
-  icon: 'phone' | 'mail'
+  icon: 'phone' | 'mail' | 'wechat'
   children: ReactNode
   textClassName?: string
 }) {
+  if (icon === 'wechat') {
+    return (
+      <span className="inline-flex items-center gap-[0.4em]">
+        <WeChatIcon className="shrink-0 w-[0.98em] h-[0.88em] text-[#07C160]" />
+        <span className={textClassName}>{children}</span>
+      </span>
+    )
+  }
   const Icon = icon === 'phone' ? PhoneIcon : MailIcon
   return (
     <span className="inline-flex items-center gap-[0.4em]">
@@ -112,7 +121,7 @@ function ContactItem({
 
 /** 简历头部：每个主题的版式与原站一致 */
 function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
-  const { name, jobTitle, phone, email, photo } = data
+  const { name, jobTitle, phone, email, wechatId, photo } = data
   const socials = socialEntries(data)
 
   if (theme === 'business') {
@@ -129,6 +138,12 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
             <ContactItem icon="phone" textClassName="font-semibold text-ink">
               {phone}
             </ContactItem>
+            {wechatId && (
+              <>
+                <span className="text-gold-ink">•</span>
+                <ContactItem icon="wechat">{wechatId}</ContactItem>
+              </>
+            )}
             <span className="text-gold-ink">•</span>
             <ContactItem icon="mail">{email}</ContactItem>
           </div>
@@ -165,6 +180,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
             </p>
             <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10px*var(--fs,1))] text-ink-2">
               {phone && <ContactItem icon="phone">{phone}</ContactItem>}
+              {wechatId && <ContactItem icon="wechat">{wechatId}</ContactItem>}
               {email && <ContactItem icon="mail">{email}</ContactItem>}
               <SocialRow
                 socials={socials}
@@ -200,6 +216,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
           </p>
           <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10.5px*var(--fs,1))] text-ink-2">
             <ContactItem icon="phone">{phone}</ContactItem>
+            {wechatId && <ContactItem icon="wechat">{wechatId}</ContactItem>}
             <ContactItem icon="mail">{email}</ContactItem>
             <SocialRow
               socials={socials}

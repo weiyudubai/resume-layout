@@ -73,6 +73,7 @@ export const DEFAULT_DATA: ResumeData = {
   // 社媒一律默认留空：有账号的用户自己填，不预填示例值
   // （老数据里本来就填了的用户不受影响，loadData 仍保留他们填过的值）
   wechat: '',
+  wechatId: '',
   xiaohongshu: '',
   xiaohongshuUrl: '',
   github: '',

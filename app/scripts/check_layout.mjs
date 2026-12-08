@@ -242,7 +242,7 @@ check('编辑栏基本信息：照片放宽、姓名与意向同行、一句话�
   assert.match(editor, /grid-cols-2 gap-x-3[\s\S]{0,240}意向岗位/, '姓名与意向岗位应并排在同一行')
   assert.equal(editor.includes('一句话定位'), false, '一句话定位字段应从编辑栏移除')
   assert.equal(editor.includes('data.tagline'), false, '编辑栏不该再读写 tagline')
-  for (const key of ['wechat', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
+  for (const key of ['wechat', 'wechatId', 'xiaohongshu', 'xiaohongshuUrl', 'github', 'website']) {
     assert.match(types, new RegExp(`${key}: '',`), `${key} 默认该留空`)
   }
 })

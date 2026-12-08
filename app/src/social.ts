@@ -1,7 +1,9 @@
-/** 社媒字段：公众号 / 小红书 / GitHub / 作品集，空值不展示 */
+/** 社媒字段：公众号 / 微信号 / 小红书 / GitHub / 作品集，空值不展示 */
 export interface SocialData {
   /** 公众号名称 */
   wechat: string
+  /** 微信号：HR 复制后可在微信里直接搜索添加，纸面放在电话旁边 */
+  wechatId: string
   /** 小红书账号（纸面上显示的名字） */
   xiaohongshu: string
   /** 小红书主页链接，给「小红书」那条社媒接上可点地址 */
