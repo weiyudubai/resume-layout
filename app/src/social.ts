@@ -10,7 +10,7 @@ export interface SocialData {
   xiaohongshuUrl: string
   /** GitHub 用户名或主页链接，展示时统一成 github.com/<用户名> */
   github: string
-  /** 作品集主页地址，纸面上去掉协议只显示域名 */
+  /** 作品集主页地址，纸面上显示完整网址（含 https://，方便 HR 手动复制打开） */
   website: string
 }
 
@@ -20,7 +20,7 @@ export interface SocialEntry {
   kind: SocialKind
   /** 平台名：公众号 / 小红书 / GitHub */
   label: string
-  /** 纸面上展示的文字（GitHub 是完整地址，给旧版模板用） */
+  /** 纸面上展示的文字（GitHub / 作品集是完整地址，给旧版模板用） */
   text: string
   /** 账号本体（GitHub 是用户名），精炼/典雅的 bare 版式用这个 */
   handle: string
@@ -48,7 +48,16 @@ export function githubHandle(input: string): string {
 }
 
 /**
- * 作品集：纸面上只显示域名，不拖着 https:// 和末尾斜杠。
+ * 作品集纸面展示文字：显示完整网址（含 https://），方便 HR 手动复制打开——
+ * BOSS 直聘等平台会把附件里的可点链接处理掉，完整网址至少能被看到、抄下来。
+ * 直接复用 websiteHref，用户输入长什么样就显示什么样，不额外改动路径或斜杠。
+ */
+export function websiteDisplay(input: string): string {
+  return websiteHref(input) ?? ''
+}
+
+/**
+ * 作品集：归一成纯域名，仅用于判断是否填了作品集（纸面展示走 websiteDisplay）。
  * https://example.com/ → example.com
  */
 export function websiteDomain(input: string): string {
@@ -116,7 +125,7 @@ export function socialEntries(data: SocialData): SocialEntry[] {
     })
   }
 
-  const website = websiteDomain(data.website)
+  const website = websiteDisplay(data.website)
   if (website) {
     entries.push({
       kind: 'website',

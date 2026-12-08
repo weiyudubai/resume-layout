@@ -9,6 +9,7 @@ import {
   socialAbbr,
   socialEntries,
   xiaohongshuHref,
+  websiteDisplay,
   websiteDomain,
   websiteHref,
 } from '../src/social.ts'
@@ -107,19 +108,26 @@ check('作品集链接没写协议就补 https://', () => {
   assert.equal(websiteHref(''), undefined)
 })
 
-check('作品集空值不产生条目，填了就排在最后且带链接', () => {
+check('作品集纸面显示完整网址：协议要可见，方便 HR 手动复制', () => {
+  assert.equal(websiteDisplay('https://vita17170.me/'), 'https://vita17170.me/')
+  assert.equal(websiteDisplay('vita17170.me'), 'https://vita17170.me')
+  assert.equal(websiteDisplay('https://example.com/portfolio'), 'https://example.com/portfolio')
+  assert.equal(websiteDisplay(''), '')
+})
+
+check('作品集空值不产生条目，填了就排在最后且 text/handle/href 都是完整网址', () => {
   const base = { wechat: '示例账号', xiaohongshu: '示例账号', github: 'example' }
   assert.equal(socialEntries({ ...base, website: '' }).length, 3)
-  const entries = socialEntries({ ...base, website: 'https://example.com/' })
+  const entries = socialEntries({ ...base, website: 'https://vita17170.me/' })
   assert.deepEqual(
     entries.map((e) => e.kind),
     ['wechat', 'xiaohongshu', 'github', 'website'],
   )
   const web = entries[3]
   assert.equal(web.label, '作品集')
-  assert.equal(web.text, 'example.com')
-  assert.equal(web.handle, 'example.com')
-  assert.equal(web.href, 'https://example.com/')
+  assert.equal(web.text, 'https://vita17170.me/')
+  assert.equal(web.handle, 'https://vita17170.me/')
+  assert.equal(web.href, 'https://vita17170.me/')
 })
 
 check('小红书主页链接没写协议就补 https://，空值不产生链接', () => {
