@@ -5,6 +5,8 @@ export type ThemeId = 'business' | 'tech' | 'academic'
 export interface ResumeData extends SocialData {
   name: string
   jobTitle: string
+  /** 年龄：如「28岁」，纸面排在电话前面，为空不显示 */
+  age: string
   phone: string
   email: string
   photo: string | null
@@ -67,6 +69,8 @@ export const DEFAULT_MARKDOWN = `## 个人简介
 export const DEFAULT_DATA: ResumeData = {
   name: '张三',
   jobTitle: '高级前端工程师',
+  // 年龄留空：示例数据不预填年龄，用户自己填；纸面为空不显示不留分隔点
+  age: '',
   phone: '138-0000-8888',
   email: 'zhangsan@example.com',
   photo: null,

@@ -207,8 +207,15 @@ export default function EditorPanel({
                 onChange={(v) => onChange({ jobTitle: v })}
               />
             </div>
-            {/* 电话 / 微信号 / 邮箱：并排三列，微信号紧跟电话，邮箱分得更宽不会被裁掉 */}
-            <div className="grid grid-cols-[5fr_6fr_8fr] gap-x-3">
+            {/* 年龄 / 电话 / 微信号 / 邮箱：并排四列，年龄最窄，邮箱分得更宽不会被裁掉 */}
+            <div className="grid grid-cols-[3fr_5fr_6fr_8fr] gap-x-3">
+              <Field
+                label="年龄"
+                value={data.age}
+                placeholder="如 28岁"
+                title={data.age || undefined}
+                onChange={(v) => onChange({ age: v })}
+              />
               <Field
                 label={
                   <>

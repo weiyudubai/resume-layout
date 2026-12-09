@@ -115,11 +115,16 @@ check('电话 / 邮箱图标是细线矢量，跟地球图标同一套描边', (
   assert.match(phone, /fill="none"/)
 })
 
-check('左栏电话 / 微信号 / 邮箱字段标签带上了图标', () => {
+check('左栏年龄 / 电话 / 微信号 / 邮箱字段齐全，电话后三个带图标', () => {
+  assert.match(editorPanel, /label="年龄"/, '年龄字段应在电话前面')
+  assert.match(editorPanel, /value=\{data\.age\}/, '年龄字段应读写 data.age')
+  const ageAt = editorPanel.indexOf('label="年龄"')
+  const phoneAt = editorPanel.indexOf('data.phone')
+  assert.ok(ageAt > -1 && phoneAt > ageAt, '年龄输入框应排在电话输入框之前')
   assert.match(editorPanel, /<PhoneIcon[^>]*\/>[\s\S]{0,40}电话/)
   assert.match(editorPanel, /<WeChatIcon[^>]*\/>[\s\S]{0,40}微信号/)
   assert.match(editorPanel, /<MailIcon[^>]*\/>[\s\S]{0,40}邮箱/)
-  assert.match(editorPanel, /grid-cols-\[5fr_6fr_8fr\]/, '电话 / 微信号 / 邮箱应并排三列')
+  assert.match(editorPanel, /grid-cols-\[3fr_5fr_6fr_8fr\]/, '年龄 / 电话 / 微信号 / 邮箱应并排四列')
 })
 
 check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
@@ -137,6 +142,16 @@ check('纸面四套主题都用了 ContactItem 显示电话邮箱', () => {
   // 精炼已改成居中姓名 + 一行联系方式，旧的 TEL/MAIL 字段表不能残留
   assert.ok(!/k: 'TEL'/.test(preview), '旧字段表 TEL 残留')
   assert.ok(!/k: 'MAIL'/.test(preview), '旧字段表 MAIL 残留')
+})
+
+check('纸面三套主题都在电话前渲染年龄，空值不显示', () => {
+  const ages = (preview.match(/\{age &&/g) || []).length
+  assert.equal(ages, 3, `年龄渲染出现 ${ages} 次，三套主题应各一次`)
+  // 每处年龄都必须排在电话渲染之前（business 用 ContactItem，其余主题同）
+  for (const block of preview.split('{age &&').slice(1)) {
+    const phoneAt = block.indexOf('icon="phone"')
+    assert.ok(phoneAt > -1 && phoneAt < 400, '年龄块内应紧跟电话渲染，排在电话前面')
+  }
 })
 
 console.log(`\n品牌与顶栏 ${passed} 项全部通过`)

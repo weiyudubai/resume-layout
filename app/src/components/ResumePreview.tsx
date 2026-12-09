@@ -121,7 +121,7 @@ function ContactItem({
 
 /** 简历头部：每个主题的版式与原站一致 */
 function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
-  const { name, jobTitle, phone, email, wechatId, photo } = data
+  const { name, jobTitle, age, phone, email, wechatId, photo } = data
   const socials = socialEntries(data)
 
   if (theme === 'business') {
@@ -135,6 +135,12 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
             {jobTitle}
           </p>
           <div className="mt-1 text-[calc(12.5px*var(--fs,1))] text-ink-2 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            {age && (
+              <>
+                <span>{age}</span>
+                <span className="text-gold-ink">•</span>
+              </>
+            )}
             <ContactItem icon="phone" textClassName="font-semibold text-ink">
               {phone}
             </ContactItem>
@@ -179,6 +185,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
               {jobTitle}
             </p>
             <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10px*var(--fs,1))] text-ink-2">
+              {age && <span>{age}</span>}
               {phone && <ContactItem icon="phone">{phone}</ContactItem>}
               {wechatId && <ContactItem icon="wechat">{wechatId}</ContactItem>}
               {email && <ContactItem icon="mail">{email}</ContactItem>}
@@ -215,6 +222,7 @@ function ResumeHeader({ data, theme }: Pick<Props, 'data' | 'theme'>) {
             {jobTitle}
           </p>
           <div className="mt-1 flex justify-center flex-wrap items-center gap-x-3 gap-y-0.5 text-[calc(10.5px*var(--fs,1))] text-ink-2">
+            {age && <span>{age}</span>}
             <ContactItem icon="phone">{phone}</ContactItem>
             {wechatId && <ContactItem icon="wechat">{wechatId}</ContactItem>}
             <ContactItem icon="mail">{email}</ContactItem>

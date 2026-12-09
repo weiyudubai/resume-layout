@@ -197,6 +197,7 @@ check('parseVersions：缺字段的旧存档用默认值补齐', () => {
   assert.equal(v.data.name, '张三')
   assert.equal(v.data.email, 'zhangsan@example.com')
   assert.equal(v.data.wechatId, '', '旧存档缺微信号时用默认空值补齐')
+  assert.equal(v.data.age, '', '旧存档缺年龄时用默认空值补齐')
   assert.equal(v.data.markdown, '## 只剩正文')
   assert.equal(v.name, '未命名')
   assert.equal(v.theme, 'business', '主题不认识时回退到正式')
